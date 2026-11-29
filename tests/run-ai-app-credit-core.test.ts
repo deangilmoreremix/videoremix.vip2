@@ -2,7 +2,7 @@
  * tests/run-ai-app-credit-core.test.ts
  *
  * Unit proofs for the pure credit-enforcement core shared by the run-ai-app
- * and proxy-openai edge functions (supabase/functions/run-ai-app/credit-core.ts)
+ * and proxy-openai edge functions (supabase/functions/_run-ai-app-credits/credit-core.ts)
  * plus the credit rate tables (supabase/functions/_shared/creditRates.ts vs
  * src/lib/credit-math.ts).
  *
@@ -29,7 +29,7 @@ import {
   isTerminalErrorEvent,
   type RpcCaller,
   type SseParseState,
-} from '../supabase/functions/run-ai-app/credit-core.ts';
+} from '../supabase/functions/_run-ai-app-credits/credit-core.ts';
 import {
   CREDITS_PER_DOLLAR,
   DALLE_CREDITS_PER_IMAGE,

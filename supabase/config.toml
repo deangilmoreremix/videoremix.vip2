@@ -69,3 +69,9 @@ verify_jwt = true
 # The function verifies the caller's Clerk token itself (verifyCaller) and
 # acts only for that caller.
 verify_jwt = false
+
+[functions.run-ai-app]
+# The app runner. It runs a user's app on the user's own key (credentials in
+# the request body), and also answers the agent executor, which calls it with
+# the service-role key; it is open to the gateway as it is live.
+verify_jwt = false

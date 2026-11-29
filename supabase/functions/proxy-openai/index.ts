@@ -2,7 +2,7 @@
 //
 // Authenticated OpenAI proxy with credit enforcement. Identity, credit gate,
 // stream billing, and the atomic deduction all run through the shared core in
-// ../run-ai-app/credit-core.ts (proven by tests/run-ai-app-credit-core.test.ts
+// ../_run-ai-app-credits/credit-core.ts (proven by tests/run-ai-app-credit-core.test.ts
 // and tests/credit-concurrency.test.ts):
 //   1. user_id comes only from the verified bearer token (never the body);
 //   2. unpriced models are refused (400 MODEL_NOT_PRICED) before any spend;
@@ -35,7 +35,7 @@ import {
   insufficientCreditsBody,
   type RpcCaller,
   type StreamBill,
-} from '../run-ai-app/credit-core.ts';
+} from '../_run-ai-app-credits/credit-core.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',

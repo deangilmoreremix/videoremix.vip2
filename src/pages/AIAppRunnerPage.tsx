@@ -196,7 +196,7 @@ const AIAppRunnerPage: React.FC = () => {
    * Save to Project
    * Stores result JSON in Supabase Storage at: user-workspaces/{userId}/ai-runs/{slug}/{ts}.json
    *
-   * REQUIRED SUPABASE SETUP (see supabase/functions/run-ai-app/STORAGE-SETUP.md):
+   * REQUIRED SUPABASE SETUP (see supabase/functions/_run-ai-app-credits/STORAGE-SETUP.md):
    * - Create private bucket "user-workspaces"
    * - Add RLS policies allowing authenticated users to manage objects under their own userId folder
    *

@@ -32,7 +32,7 @@ import {
   evaluateCreditGate,
   type RpcCaller,
   type StreamBill,
-} from '../supabase/functions/run-ai-app/credit-core.ts';
+} from '../supabase/functions/_run-ai-app-credits/credit-core.ts';
 
 const APP_ID = 'videoremixvip';
 const APP_SLUG = 'ai-sales-intelligence-pro';
