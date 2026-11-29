@@ -1,7 +1,11 @@
 // Converted Awesome LLM apps whose tuned config is registered under their
 // pre-rebrand slug, keyed by the customer-facing slug the app library sends.
-// A copy of ../run-ai-app/converted-app-aliases.ts (Deno cannot share files
-// across functions); tests/converted-app-aliases.test.ts keeps them identical.
+// Apps with their own agent page are not listed: they never use the runner.
+//
+// The browser resolves the same apps to their converted UI
+// (CONVERTED_APP_ALIASES in src/components/ai/apps/registry.ts), so the UI and
+// this config stay paired. Deno cannot import from src/, so the map is copied
+// here; tests/converted-app-aliases.test.ts keeps the two identical.
 
 export const CONVERTED_APP_ALIASES: Readonly<Record<string, string>> = {
   "ai-blog-to-podcast-agent": "blog-to-podcast-ai",

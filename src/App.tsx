@@ -79,6 +79,7 @@ const AgentOSSettingsPage = lazy(() => import("./pages/agentos/SettingsPage"));
 const AgentOSAppsPage = lazy(() => import("./pages/agentos/AppsPage"));
 const AgentOSDashboardAppPage = lazy(() => import("./pages/agentos/DashboardAppPage"));
 const DashboardAgentRoute = lazy(() => import("./pages/agentos/DashboardAgentRoute"));
+const LegacyAppRedirect = lazy(() => import("./pages/LegacyAppRedirect"));
 const AppTopBar = lazy(() =>
   import("./components/agentos/apps/HireAgentButton").then((module) => ({ default: module.AppTopBar })),
 );
@@ -785,7 +786,9 @@ function App() {
                 <ErrorBoundary onError={handleError}>
                   <SparkleBackground>
                     <Suspense fallback={<SectionLoader />}>
-                      <AIAppRunnerPage />
+                      <LegacyAppRedirect>
+                        <AIAppRunnerPage />
+                      </LegacyAppRedirect>
                     </Suspense>
                   </SparkleBackground>
                 </ErrorBoundary>
@@ -1078,7 +1081,9 @@ function App() {
             element={
               <ProtectedRoute>
                 <Suspense fallback={<SectionLoader />}>
-                  <AgentPage />
+                  <LegacyAppRedirect>
+                    <AgentPage />
+                  </LegacyAppRedirect>
                 </Suspense>
               </ProtectedRoute>
             }

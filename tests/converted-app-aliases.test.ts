@@ -28,7 +28,7 @@ describe("converted app aliases", () => {
   it("browser and run-ai-app resolve the same apps to the same converted slug", async () => {
     const { CONVERTED_APP_ALIASES } = await import("../src/components/ai/apps/registry");
     expect(serverMap()).toEqual(CONVERTED_APP_ALIASES);
-    expect(serverMap("run-ai-app-live")).toEqual(CONVERTED_APP_ALIASES);
+    expect(serverMap("_run-ai-app-credits")).toEqual(CONVERTED_APP_ALIASES);
     expect(Object.keys(CONVERTED_APP_ALIASES).length).toBe(25);
   });
 
@@ -54,7 +54,7 @@ describe("converted app aliases", () => {
   it("the live runner has a config for every Awesome LLM app that opens in the runner", async () => {
     const { APP_REGISTRY } = await import("../src/config/appRegistry");
     const { AGENT_PAGE_SLUGS } = await import("../src/config/agentRegistry");
-    const { getAppConfig } = await import("../supabase/functions/run-ai-app-live/app-configs.ts");
+    const { getAppConfig } = await import("../supabase/functions/run-ai-app/app-configs.ts");
     const runner = APP_REGISTRY.filter((app) => app.family === "awesome-llm" && !AGENT_PAGE_SLUGS.has(app.slug));
     expect(runner.length).toBe(100);
     expect(runner.filter((app) => !getAppConfig(app.slug)).map((app) => app.slug)).toEqual([]);

@@ -55,24 +55,24 @@ describe("browser: keys are split out of the inputs", () => {
   });
 });
 
-describe("server: run-ai-app-live", () => {
+describe("server: run-ai-app", () => {
   it("never leaves a key in the inputs that become the prompt", async () => {
-    const { stripKeyFields } = await import("../supabase/functions/run-ai-app-live/credentials.ts");
+    const { stripKeyFields } = await import("../supabase/functions/run-ai-app/credentials.ts");
     expect(stripKeyFields({ enter_your_openai_api_key: KEY, "OpenAI API Key": KEY, request: "hi" })).toEqual({ request: "hi" });
   });
 
   it("uses the user's key, and accepts one still sent the old way inside the inputs", async () => {
-    const { resolveProvider } = await import("../supabase/functions/run-ai-app-live/credentials.ts");
+    const { resolveProvider } = await import("../supabase/functions/run-ai-app/credentials.ts");
     expect(resolveProvider({ openai: KEY }, {})).toMatchObject({ name: "openai", apiKey: KEY, url: "https://api.openai.com/v1/responses" });
     expect(resolveProvider(undefined, { openai_api_key: KEY })).toMatchObject({ name: "openai", apiKey: KEY });
     expect(resolveProvider({ xai: "xai-abc" }, {})).toMatchObject({ name: "xai", url: "https://api.x.ai/v1/responses" });
   });
 
   it("refuses a run without a user key rather than using the platform key", async () => {
-    const { resolveProvider } = await import("../supabase/functions/run-ai-app-live/credentials.ts");
+    const { resolveProvider } = await import("../supabase/functions/run-ai-app/credentials.ts");
     expect(resolveProvider(undefined, { request: "hi" })).toBeNull();
 
-    const source = readFileSync(join(__dirname, "../supabase/functions/run-ai-app-live/index.ts"), "utf8");
+    const source = readFileSync(join(__dirname, "../supabase/functions/run-ai-app/index.ts"), "utf8");
     const textPaths = source.slice(0, source.indexOf("async function handleRealtimeSession"));
     // The text and streaming paths authenticate only with the user's key.
     expect(textPaths).not.toMatch(/Deno\.env\.get\("OPENAI_API_KEY"\)/);

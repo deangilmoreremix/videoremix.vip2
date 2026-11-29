@@ -1,4 +1,4 @@
-// supabase/functions/run-ai-app-live/credentials.ts
+// supabase/functions/run-ai-app/credentials.ts
 //
 // Users run the apps with their own provider keys.
 //
