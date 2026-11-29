@@ -1,36 +1,19 @@
 // supabase/functions/run-ai-app/index.ts
 // OpenAI Responses API Integration with Streaming & Tool Support
-// Supports: web_search_preview, file_search, vision, code_execution, realtime
+// App tool labels are translated into valid Responses tools in responses-request.ts.
+// Realtime voice sessions are off unless ALLOW_PLATFORM_REALTIME=true (they use the platform key).
 // Realtime voice sessions via handleRealtimeSession (mode=realtime query param)
 // code_execution traces (code_execution_call/output) are captured in verificationTrace
 
 import { serve } from "https://deno.land/std@0.177.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { getAppConfig, type ToolType } from "./app-configs.ts";
+import { getAppConfig } from "./app-configs.ts";
+import { buildResponsesRequest } from "./responses-request.ts";
 import { MISSING_KEY_MESSAGE, resolveProvider, stripKeyFields } from "./credentials.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, upgrade",
-};
-
-// Tool definitions for OpenAI Responses API
-const TOOL_DEFINITIONS: Record<ToolType, any> = {
-  web_search_preview: {
-    type: "web_search_preview" as const,
-  },
-  file_search: {
-    type: "file_search" as const,
-  },
-  vision: {
-    type: "vision" as const,
-  },
-  code_execution: {
-    type: "code_execution" as const,
-  },
-  realtime: {
-    type: "realtime" as const,
-  },
 };
 
 interface RunAIAppRequest {
@@ -99,54 +82,15 @@ serve(async (req) => {
       });
     }
 
-    // Build tools array based on app config
-    const tools: any[] = [];
-
-    if (config.tools && config.tools.length > 0) {
-      for (const toolType of config.tools) {
-        if (TOOL_DEFINITIONS[toolType]) {
-          tools.push(TOOL_DEFINITIONS[toolType]);
-        }
-      }
-    }
-
-    // Build the input content from user inputs
-    let inputContent = "";
-
-    if (context) {
-      inputContent += context + "\n\n";
-    }
-
-    inputContent += `${config.systemPrompt}\n\n`;
-
-    if (typeof inputs === "object" && inputs !== null) {
-      // Add each input as a separate line for clarity
-      for (const [key, value] of Object.entries(inputs)) {
-        if (value !== undefined && value !== null && value !== "") {
-          const formattedValue = typeof value === "object"
-            ? JSON.stringify(value, null, 2)
-            : String(value);
-          inputContent += `\n${key}: ${formattedValue}`;
-        }
-      }
-    } else {
-      inputContent += String(inputs);
-    }
-
-    // Prepare the request body for Responses API
-    const requestBody: any = {
+    // The Responses request: valid tools only, `instructions`, and the image
+    // as input for vision apps (responses-request.ts).
+    const requestBody = buildResponsesRequest({
+      config,
+      inputs,
+      context,
       model: provider.model ?? (config.model || "gpt-4o-mini"),
-      input: inputContent,
       stream: stream !== false,
-    };
-
-    // Add tools if needed
-    if (tools.length > 0) {
-      requestBody.tools = tools;
-    }
-
-    // Add parsing instructions
-    requestBody.instruction = `Return valid JSON matching the expected output structure. No additional text outside JSON. Expected keys: ${config.expectedOutputKeys.join(", ")}`;
+    });
 
     // Make the API call, on the user's own key
     const response = await fetch(provider.url, {
@@ -276,45 +220,13 @@ async function handleWebSocket(req: Request): Promise<Response> {
         return;
       }
 
-      const tools: any[] = [];
-      if (config.tools && config.tools.length > 0) {
-        for (const toolType of config.tools) {
-          if (TOOL_DEFINITIONS[toolType]) {
-            tools.push(TOOL_DEFINITIONS[toolType]);
-          }
-        }
-      }
-
-      let inputContent = "";
-      if (context) {
-        inputContent += context + "\n\n";
-      }
-      inputContent += `${config.systemPrompt}\n\n`;
-
-      if (typeof inputs === "object" && inputs !== null) {
-        for (const [key, value] of Object.entries(inputs)) {
-          if (value !== undefined && value !== null && value !== "") {
-            const formattedValue = typeof value === "object"
-              ? JSON.stringify(value, null, 2)
-              : String(value);
-            inputContent += `\n${key}: ${formattedValue}`;
-          }
-        }
-      } else {
-        inputContent += String(inputs);
-      }
-
-      const requestBody: any = {
+      const requestBody = buildResponsesRequest({
+        config,
+        inputs,
+        context,
         model: provider.model ?? (config.model || "gpt-4o-mini"),
-        input: inputContent,
         stream: stream !== false,
-      };
-
-      if (tools.length > 0) {
-        requestBody.tools = tools;
-      }
-
-      requestBody.instruction = `Return valid JSON matching the expected output structure. No additional text outside JSON. Expected keys: ${config.expectedOutputKeys.join(", ")}`;
+      });
 
       const response = await fetch(provider.url, {
         method: "POST",
@@ -443,6 +355,30 @@ function parseResponseOutput(data: any): any {
         continue;
       }
       switch (item.type) {
+        // Code Interpreter (what responses-request.ts asks for): the code and
+        // its logs. Only real logs from the provider go into the trace.
+        case "code_interpreter_call": {
+          const logs = Array.isArray(item.outputs)
+            ? item.outputs
+                .filter((part: any) => part && part.type === "logs" && typeof part.logs === "string")
+                .map((part: any) => part.logs)
+                .join("\n")
+            : "";
+          toolCalls.push({
+            id: item.id,
+            callId: item.id,
+            toolType: "code_interpreter_call",
+            code: typeof item.code === "string" ? item.code : "",
+            output: logs,
+          });
+          if (logs) {
+            verificationTrace ??= { executedCode: "", stdout: "", stderr: "", passed: false };
+            verificationTrace.executedCode = typeof item.code === "string" ? item.code : "";
+            verificationTrace.stdout = logs;
+          }
+          break;
+        }
+
         case "code_execution_call":
           toolCalls.push({
             id: item.id,
@@ -596,6 +532,19 @@ async function handleRealtimeSession(req: Request): Promise<Response> {
     } catch (e) {
       console.warn("Realtime access_token validation failed (continuing):", e);
     }
+  }
+
+  // Voice sessions run on the platform's key, and customers' runs never use
+  // the platform's key. Until voice sessions take the user's own key they are
+  // off, unless the operator turns them on deliberately.
+  if (Deno.env.get("ALLOW_PLATFORM_REALTIME") !== "true") {
+    return new Response(
+      JSON.stringify({
+        error: "Voice sessions are not available yet. Use the app's text mode with your own key.",
+        code: "realtime_unavailable",
+      }),
+      { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+    );
   }
 
   const config = getAppConfig(appSlug);

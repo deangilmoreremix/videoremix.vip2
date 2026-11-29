@@ -28,12 +28,16 @@ const KEY_FIELD = /api[_\s-]?key/i;
 export const MISSING_KEY_MESSAGE =
   "Add your OpenAI API key to run this app. It is used only for your runs and is saved on your device only.";
 
-/** The inputs without any field that carries an API key. */
+/**
+ * The inputs without any field that carries an API key, at any depth: a key
+ * nested inside an object or array input would otherwise reach the prompt.
+ */
 export function stripKeyFields(inputs: unknown): unknown {
-  if (typeof inputs !== "object" || inputs === null || Array.isArray(inputs)) return inputs;
+  if (Array.isArray(inputs)) return inputs.map(stripKeyFields);
+  if (typeof inputs !== "object" || inputs === null) return inputs;
   const clean: Record<string, unknown> = {};
   for (const [name, value] of Object.entries(inputs as Record<string, unknown>)) {
-    if (!KEY_FIELD.test(name)) clean[name] = value;
+    if (!KEY_FIELD.test(name)) clean[name] = stripKeyFields(value);
   }
   return clean;
 }
