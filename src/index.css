@@ -555,3 +555,27 @@ html {
   word-break: break-word;
   hyphens: auto;
 }
+/* Shell animations (header, bottom nav, menus, modals). CSS only, so the
+   animation library is not needed for first paint. */
+@keyframes shellSlideDown { from { transform: translate3d(0, -100%, 0); } to { transform: none; } }
+@keyframes shellSlideUp { from { transform: translate3d(0, 100%, 0); } to { transform: none; } }
+@keyframes shellFadeLeft { from { opacity: 0; transform: translate3d(-20px, 0, 0); } to { opacity: 1; transform: none; } }
+@keyframes shellFadeRight { from { opacity: 0; transform: translate3d(20px, 0, 0); } to { opacity: 1; transform: none; } }
+@keyframes shellSway { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(10deg); } }
+@keyframes shellMenuOpen { from { grid-template-rows: 0fr; opacity: 0; } to { grid-template-rows: 1fr; opacity: 1; } }
+@keyframes shellFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes shellPop { from { opacity: 0; transform: translate3d(0, 20px, 0) scale(0.9); } to { opacity: 1; transform: none; } }
+
+.shell-slide-down { animation: shellSlideDown 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.shell-slide-up { animation: shellSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.shell-fade-left { animation: shellFadeLeft 0.5s ease-out both; }
+.shell-fade-right { animation: shellFadeRight 0.5s ease-out both; }
+.shell-sway { animation: shellSway 5s ease-in-out infinite; }
+.shell-menu-open { display: grid; animation: shellMenuOpen 0.3s ease-out both; }
+.shell-fade { animation: shellFade 0.2s ease-out both; }
+.shell-pop { animation: shellPop 0.25s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .shell-slide-down, .shell-slide-up, .shell-fade-left, .shell-fade-right, .shell-sway,
+  .shell-menu-open, .shell-fade, .shell-pop { animation: none; }
+}

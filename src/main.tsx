@@ -2,8 +2,7 @@ import React, { Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
-import { AuthProvider } from "./context/AuthContext";
-import { ClerkProvider } from "./providers/ClerkProvider";
+import { AuthBoundary } from "./providers/AuthBoundary";
 import { ModalsProvider } from "./components/ModalsProvider";
 import { LandingPageProvider } from "./context/LandingPageContext";
 import GlobalErrorBoundary from "./components/GlobalErrorBoundary";
@@ -39,15 +38,13 @@ if (root) {
                 v7_relativeSplatPath: true,
               }}
             >
-              <ClerkProvider>
-                <AuthProvider>
-                  <ModalsProvider>
-                    <Suspense fallback={<LoadingScreen />}>
-                      <App />
-                    </Suspense>
-                  </ModalsProvider>
-                </AuthProvider>
-              </ClerkProvider>
+              <AuthBoundary fallback={<LoadingScreen />}>
+                <ModalsProvider>
+                  <Suspense fallback={<LoadingScreen />}>
+                    <App />
+                  </Suspense>
+                </ModalsProvider>
+              </AuthBoundary>
             </BrowserRouter>
           </LandingPageProvider>
         </HelmetProvider>

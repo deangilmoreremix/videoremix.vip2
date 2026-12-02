@@ -11,7 +11,10 @@ const AudioPlayer = lazy(() => import("./components/AudioPlayer"));
 import ErrorBoundary from "./components/ErrorBoundary";
 import ProtectedRoute from "./components/ProtectedRoute";
 import MobileBottomNav from "./components/MobileBottomNav";
-import { AdminProvider } from "./context/AdminContext";
+// AdminProvider uses Clerk hooks; it only wraps the /admin routes, so it loads with them.
+const AdminProvider = lazy(() =>
+  import("./context/AdminContext").then((m) => ({ default: m.AdminProvider })),
+);
 import { useAuth } from "./context/AuthContext";
 import { Toaster } from "./components/ui/toast";
 import { NetworkStatusIndicator } from "./components/AsyncStates";
@@ -1190,21 +1193,21 @@ function App() {
           <Route
             path="/admin"
             element={
-              <AdminProvider>
-                <Suspense fallback={<SectionLoader />}>
+              <Suspense fallback={<SectionLoader />}>
+                <AdminProvider>
                   <AdminDashboard />
-                </Suspense>
-              </AdminProvider>
+                </AdminProvider>
+              </Suspense>
             }
           />
           <Route
             path="/admin/login"
             element={
-              <AdminProvider>
-                <Suspense fallback={<SectionLoader />}>
+              <Suspense fallback={<SectionLoader />}>
+                <AdminProvider>
                   <AdminLogin />
-                </Suspense>
-              </AdminProvider>
+                </AdminProvider>
+              </Suspense>
             }
           />
         </Routes>

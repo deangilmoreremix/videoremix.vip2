@@ -1,20 +1,9 @@
 import React from "react";
-import {
-  Video,
-  ChevronRight,
-  Facebook,
-  Twitter,
-  Instagram,
-  Linkedin,
-  Youtube,
-  Mail,
-  Shield,
-  Globe,
-} from "lucide-react";
+import { ArrowUpRight, Mail, Video } from "lucide-react";
 import { Link } from "react-router-dom";
 
-// The 17 New Apps
-const newApps = [
+// Apps from the wider VideoRemix / SmartCRM ecosystem, linked from the footer.
+const ecosystemApps = [
   { name: "AI Personalized Content Hub", url: "https://ai-sales-email-writer-intelligence-pro.videoremix.vip" },
   { name: "FunnelCraft AI", url: "https://ai-funnelcraft.videoremix.vip" },
   { name: "AI Skills Monetizer", url: "https://daily-content-engine-ai.videoremix.vip" },
@@ -35,233 +24,99 @@ const newApps = [
   { name: "Product Research AI", url: "https://research.smartcrm.vip" },
 ];
 
+// Only links that go somewhere. Add legal and company pages here once they exist.
+const columns: { title: string; links: { name: string; to: string }[] }[] = [
+  {
+    title: "Product",
+    links: [
+      { name: "Apps", to: "/apps" },
+      { name: "Dashboard", to: "/dashboard" },
+      { name: "Mission Control", to: "/dashboard/mission-control" },
+      { name: "Pricing", to: "/pricing" },
+    ],
+  },
+  {
+    title: "Resources",
+    links: [
+      { name: "Courses", to: "/courses" },
+      { name: "FAQ", to: "/faq" },
+      { name: "Sign in", to: "/signin" },
+      { name: "Sign up", to: "/signup" },
+    ],
+  },
+];
+
+const linkClass = "text-sm text-white/55 transition-colors hover:text-white";
+
 const SpecialFooter: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
-  // Main section groups - Updated without Features, Help Center, Contact
-  const footerSections = {
-    product: [
-      { name: "Pricing", url: "/pricing" },
-      { name: "Apps", url: "/apps" },
-      { name: "Dashboard", url: "/dashboard" },
-    ],
-    company: [
-      { name: "About Us", url: "#" },
-      { name: "Blog", url: "#" },
-    ],
-    legal: [
-      { name: "Terms of Service", url: "#" },
-      { name: "Privacy Policy", url: "#" },
-      { name: "Cookie Policy", url: "#" },
-    ],
-  };
-
   return (
-    <footer className="py-12 bg-gray-900 text-gray-400 relative overflow-hidden">
-      <div className="container mx-auto px-4">
-        {/* Top section with logo, description and newsletter */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 mb-12">
-          {/* Company Info */}
-          <div className="md:col-span-5">
-            <div className="flex items-center mb-4">
-              <Video className="h-6 w-6 text-primary-500 mr-2" />
-              <span className="text-xl font-bold text-white">
-                VideoRemix.vip
-              </span>
-            </div>
-            <p className="mb-4">
-              SapienX AgentOS: 117 open-source AI apps and an AI workforce that runs them, on your own OpenAI key.
-            </p>
-
-            {/* Social Media */}
-            <div className="flex space-x-4 mb-6">
-              <a
-                href="#facebook"
-                className="text-gray-400 hover:text-white transition-colors"
-              >
-                <Facebook className="h-5 w-5" />
-                <span className="sr-only">Facebook</span>
-              </a>
-              <a
-                href="#twitter"
-                className="text-gray-400 hover:text-white transition-colors"
-              >
-                <Twitter className="h-5 w-5" />
-                <span className="sr-only">Twitter</span>
-              </a>
-              <a
-                href="#instagram"
-                className="text-gray-400 hover:text-white transition-colors"
-              >
-                <Instagram className="h-5 w-5" />
-                <span className="sr-only">Instagram</span>
-              </a>
-              <a
-                href="#linkedin"
-                className="text-gray-400 hover:text-white transition-colors"
-              >
-                <Linkedin className="h-5 w-5" />
-                <span className="sr-only">LinkedIn</span>
-              </a>
-              <a
-                href="#youtube"
-                className="text-gray-400 hover:text-white transition-colors"
-              >
-                <Youtube className="h-5 w-5" />
-                <span className="sr-only">YouTube</span>
-              </a>
-            </div>
-
-            {/* Contact Details */}
-            <div className="space-y-2">
-              <div className="flex items-center">
-                <Mail className="h-4 w-4 mr-2 text-primary-400" />
-                <a
-                  href="mailto:hello@videoremix.vip"
-                  className="hover:text-white transition-colors"
-                >
-                  hello@videoremix.vip
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {/* Newsletter and Download Links */}
-          <div className="md:col-span-7 md:pl-8 md:border-l md:border-gray-700">
-            <h3 className="text-white font-semibold text-lg mb-4">
-              Stay up to date
-            </h3>
-            <p className="mb-4">
-              Get the latest news, updates, and tips straight to your inbox.
-            </p>
-
-            <div className="flex mb-6">
-              <input
-                type="email"
-                placeholder="Your email"
-                className="bg-gray-800 border border-gray-700 text-white px-4 py-2 w-full max-w-xs rounded-l-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
-              />
-              <button className="bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-r-lg font-medium transition-colors">
-                Subscribe
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Main Footer Navigation */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
-          {/* Product */}
-          <div className="space-y-3">
-            <h3 className="text-white font-semibold mb-4">Product</h3>
-            <ul className="space-y-2">
-              {footerSections.product.map((link, i) => (
-                <li key={i}>
-                  <Link
-                    to={link.url}
-                    className="hover:text-white transition-colors inline-flex items-center"
-                  >
-                    <ChevronRight className="h-3 w-3 mr-1" />
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Company */}
-          <div className="space-y-3">
-            <h3 className="text-white font-semibold mb-4">Company</h3>
-            <ul className="space-y-2">
-              {footerSections.company.map((link, i) => (
-                <li key={i}>
-                  <Link
-                    to={link.url}
-                    className="hover:text-white transition-colors inline-flex items-center"
-                  >
-                    <ChevronRight className="h-3 w-3 mr-1" />
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* AI Tools */}
-          <div className="space-y-3 col-span-2">
-            <h3 className="text-white font-semibold mb-4">Ecosystem Apps</h3>
-            <ul className="space-y-2">
-{newApps.slice(0, 8).map((newApp, i) => (
-                 <li key={i}>
-                   <a
-                     href={newApp.url}
-                     target="_blank"
-                     rel="noopener noreferrer"
-                     className="hover:text-white transition-colors inline-flex items-center"
-                   >
-                     <ChevronRight className="h-3 w-3 mr-1" />
-                     {newApp.name}
-                   </a>
-                 </li>
-               ))}
-            </ul>
-          </div>
-        </div>
-
-        {/* Trust Badges */}
-        <div className="flex flex-wrap justify-center gap-8 items-center py-6 border-t border-b border-gray-800 mb-8">
-          <div className="flex items-center">
-            <Shield className="h-5 w-5 text-primary-400 mr-2" />
-            <span className="text-sm">SOC 2 Compliant</span>
-          </div>
-          <div className="flex items-center">
-            <Shield className="h-5 w-5 text-primary-400 mr-2" />
-            <span className="text-sm">GDPR Compliant</span>
-          </div>
-          <div className="flex items-center">
-            <Globe className="h-5 w-5 text-primary-400 mr-2" />
-            <span className="text-sm">Global CDN</span>
-          </div>
-          <div className="flex items-center">
-            <Shield className="h-5 w-5 text-primary-400 mr-2" />
-            <span className="text-sm">99.9% Uptime</span>
-          </div>
-          <div className="flex items-center">
-            <Shield className="h-5 w-5 text-primary-400 mr-2" />
-            <span className="text-sm">Bank-Level Encryption</span>
-          </div>
-        </div>
-
-        {/* Bottom section - Copyright and Legal */}
-        <div className="flex flex-col md:flex-row justify-between items-center">
-          <div className="mb-4 md:mb-0 text-sm">
-            &copy; {currentYear} VideoRemix.vip. All rights reserved.
-          </div>
-          <div className="flex flex-wrap gap-4 justify-center text-sm">
-            {footerSections.legal.map((link, i) => (
-              <Link
-                key={i}
-                to={link.url}
-                className="hover:text-white transition-colors"
-              >
-                {link.name}
-              </Link>
-            ))}
-          </div>
-        </div>
-
-        {/* Cookie notice */}
-        <div className="mt-6 text-xs text-center text-gray-500">
-          <p>
-            VideoRemix.vip uses cookies to ensure you get the best experience on
-            our website. By continuing to browse, you agree to our{" "}
-            <Link
-              to="#"
-              className="text-primary-400 hover:text-primary-300"
-            >
-              privacy policy
+    <footer className="relative overflow-hidden border-t border-white/10 bg-gray-900 text-white/60">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary-500/60 to-transparent"
+      />
+      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+        <div className="grid gap-10 md:grid-cols-12">
+          {/* Brand */}
+          <div className="md:col-span-4">
+            <Link to="/" className="inline-flex items-center gap-2 text-white">
+              <Video className="h-6 w-6 text-primary-500" aria-hidden="true" />
+              <span className="text-xl font-bold">VideoRemix.vip</span>
             </Link>
-            .
-          </p>
+            <p className="mt-4 max-w-xs text-sm leading-relaxed">
+              SapienX AgentOS: open-source AI apps you run with your own OpenAI key, and an AI
+              workforce that runs them for you.
+            </p>
+            <a
+              href="mailto:hello@videoremix.vip"
+              className="mt-5 inline-flex items-center gap-2 text-sm text-white/70 hover:text-white"
+            >
+              <Mail className="h-4 w-4" aria-hidden="true" /> hello@videoremix.vip
+            </a>
+          </div>
+
+          {/* Link columns */}
+          {columns.map((column) => (
+            <nav key={column.title} className="md:col-span-2" aria-label={column.title}>
+              <h3 className="text-sm font-semibold text-white">{column.title}</h3>
+              <ul className="mt-4 space-y-3">
+                {column.links.map((link) => (
+                  <li key={link.name}>
+                    <Link to={link.to} className={linkClass}>
+                      {link.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+
+          {/* Ecosystem */}
+          <nav className="md:col-span-4" aria-label="Ecosystem apps">
+            <h3 className="text-sm font-semibold text-white">Ecosystem apps</h3>
+            <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
+              {ecosystemApps.slice(0, 8).map((app) => (
+                <li key={app.url}>
+                  <a
+                    href={app.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${linkClass} inline-flex items-center gap-1`}
+                  >
+                    {app.name}
+                    <ArrowUpRight className="h-3 w-3 opacity-60" aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/40 sm:flex-row">
+          <p>&copy; {currentYear} VideoRemix.vip. All rights reserved.</p>
+          <p>Apps run on your own OpenAI key. You are billed by OpenAI directly.</p>
         </div>
       </div>
     </footer>
