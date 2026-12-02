@@ -14,7 +14,6 @@ import {
   Globe,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { appsData } from "../data/appsData";
 
 // The 17 New Apps
 const newApps = [

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { lazy, Suspense, useState, useEffect } from "react";
 import {
   Video,
   ArrowRight,
@@ -7,7 +7,45 @@ import { UserButton } from "@clerk/react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import GlobalSearch from "./GlobalSearch";
+// GlobalSearch pulls in the whole app catalog (useApps -> appsData, Supabase).
+// It loads after first paint; the placeholder keeps the header from shifting.
+const GlobalSearch = lazy(() => import("./GlobalSearch"));
+
+const SearchPlaceholder: React.FC<{ onWake?: () => void }> = ({ onWake }) => (
+  <button
+    type="button"
+    onPointerEnter={onWake}
+    onFocus={onWake}
+    onClick={onWake}
+    className="hidden md:flex items-center gap-2 bg-gray-800/50 hover:bg-gray-800 text-gray-300 px-4 py-2 rounded-lg border border-gray-700 transition-colors"
+  >
+    <span className="text-sm">Search...</span>
+  </button>
+);
+
+/** Loads the search (and its catalog data) only once the page is idle or the
+ *  visitor reaches for it, so it never competes with first paint. */
+const DeferredSearch: React.FC = () => {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (w.requestIdleCallback) {
+      const id = w.requestIdleCallback(() => setReady(true), { timeout: 6000 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const t = window.setTimeout(() => setReady(true), 4000);
+    return () => window.clearTimeout(t);
+  }, []);
+  if (!ready) return <SearchPlaceholder onWake={() => setReady(true)} />;
+  return (
+    <Suspense fallback={<SearchPlaceholder />}>
+      <GlobalSearch />
+    </Suspense>
+  );
+};
 
 const clerkAppearance = {
   variables: { colorPrimary: "#6366f1", borderRadius: "0.5rem" },
@@ -83,7 +121,7 @@ const SpecialHeader: React.FC<SpecialHeaderProps> = ({ topOffset = 0 }) => {
           transition={{ duration: 0.5 }}
           className="hidden md:flex items-center space-x-3"
         >
-          <GlobalSearch />
+          <DeferredSearch />
 
           <Link
             to="/apps"

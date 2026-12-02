@@ -4,9 +4,10 @@ import { Helmet } from "react-helmet-async";
 import SparkleBackground from "./components/SparkleBackground";
 import SpecialHeader from "./components/SpecialHeader";
 import ScrollProgressBar from "./components/ScrollProgressBar";
-import CustomCursor from "./components/CustomCursor";
-import LiveActivityIndicator from "./components/LiveActivityIndicator";
-import AudioPlayer from "./components/AudioPlayer";
+// Decorative widgets are lazy and never mounted on "/" (see isLandingPage below).
+const CustomCursor = lazy(() => import("./components/CustomCursor"));
+const LiveActivityIndicator = lazy(() => import("./components/LiveActivityIndicator"));
+const AudioPlayer = lazy(() => import("./components/AudioPlayer"));
 import ErrorBoundary from "./components/ErrorBoundary";
 import ProtectedRoute from "./components/ProtectedRoute";
 import MobileBottomNav from "./components/MobileBottomNav";
@@ -623,9 +624,14 @@ function App() {
   useEffect(() => {
     Analytics.setUserId(user?.id || null);
   }, [user]);
-  // Update document title with page section
+  // Update document title with page section. Throttled to one read per frame so
+  // scrolling never forces layout on every event; skipped on "/" where the
+  // landing page sets its own title.
   useEffect(() => {
+    if (location.pathname === "/") return;
+    let frame = 0;
     const updateTitle = () => {
+      frame = 0;
       const sections = document.querySelectorAll("section[id]");
       let currentSection = "home";
 
@@ -644,10 +650,16 @@ function App() {
 
       document.title = `VideoRemix.vip | ${currentSection.charAt(0).toUpperCase() + currentSection.slice(1)}`;
     };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateTitle);
+    };
 
-    window.addEventListener("scroll", updateTitle);
-    return () => window.removeEventListener("scroll", updateTitle);
-  }, []);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [location.pathname]);
 
 // Handle errors from error boundaries
    const handleError = () => {
@@ -666,11 +678,17 @@ function App() {
 
         {!isAdminPage && !isBirthdaySpecialPage && !isDashboardPage && <ScrollProgressBar topOffset={0} />}
 
-        {!isMobile && !isTablet && !isAdminPage && !isBirthdaySpecialPage && !isDashboardPage && <CustomCursor />}
+        {!isLandingPage && !isMobile && !isTablet && !isAdminPage && !isBirthdaySpecialPage && !isDashboardPage && (
+          <Suspense fallback={null}><CustomCursor /></Suspense>
+        )}
 
-        {!isAdminPage && !isBirthdaySpecialPage && !isDashboardPage && <AudioPlayer />}
+        {!isLandingPage && !isAdminPage && !isBirthdaySpecialPage && !isDashboardPage && (
+          <Suspense fallback={null}><AudioPlayer /></Suspense>
+        )}
 
-        {!isAdminPage && !isBirthdaySpecialPage && !isDashboardPage && <LiveActivityIndicator />}
+        {!isLandingPage && !isAdminPage && !isBirthdaySpecialPage && !isDashboardPage && (
+          <Suspense fallback={null}><LiveActivityIndicator /></Suspense>
+        )}
 
         {/* Global Personalizer Button - only for authenticated users, not on landing/auth pages */}
         {!isAdminPage && showGlobalPersonalizer && (
