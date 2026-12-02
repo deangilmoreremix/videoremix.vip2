@@ -92,7 +92,7 @@ const AiDomainDeepResearchAgentPage: React.FC = () => {
     return (
       <>
         <Helmet>
-          <title>Research Results - AiDomainDeepResearchAgent</title>
+          <title>Research Results - AiDomainDeepResearchAgent - VideoRemix.vip</title>
         </Helmet>
         <main className="pt-24 pb-20">
           <div className="container mx-auto px-4 max-w-4xl">

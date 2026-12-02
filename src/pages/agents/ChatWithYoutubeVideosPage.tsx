@@ -65,7 +65,7 @@ const ChatWithYoutubeVideosPage: React.FC = () => {
     return (
       <>
         <Helmet>
-          <title>Chat with YouTube Videos — SapienX AgentOS</title>
+          <title>Chat with YouTube Videos — VideoRemix.vip</title>
         </Helmet>
         <main className="pt-24 pb-20">
           <div className="container mx-auto px-4 max-w-3xl">
@@ -101,7 +101,7 @@ const ChatWithYoutubeVideosPage: React.FC = () => {
     return (
       <>
         <Helmet>
-          <title>Chat with YouTube Videos — SapienX AgentOS</title>
+          <title>Chat with YouTube Videos — VideoRemix.vip</title>
         </Helmet>
         <main className="pt-24 pb-20">
           <div className="container mx-auto px-4 max-w-3xl">

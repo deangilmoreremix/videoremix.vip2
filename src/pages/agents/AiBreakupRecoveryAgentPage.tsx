@@ -86,7 +86,7 @@ const AiBreakupRecoveryAgentPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>AI Breakup Recovery Agent — SapienX AgentOS</title>
+        <title>AI Breakup Recovery Agent — VideoRemix.vip</title>
         <meta name="description" content="An agent team that talks you through the post-breakup spiral." />
       </Helmet>
       <main className="pt-24 pb-20">

@@ -20,7 +20,7 @@ const SignInPage: React.FC = () => {
         <title>Sign In | VideoRemix.vip</title>
         <meta
           name="description"
-          content="Sign in to SapienX AgentOS on VideoRemix.vip to run your AI apps and agents."
+          content="Sign in to VideoRemix.vip to run your AI apps and agents."
         />
       </Helmet>
 
@@ -68,7 +68,7 @@ const SignInPage: React.FC = () => {
                     VideoRemix.vip
                   </span>
                   <div className="text-xs text-primary-300">
-                    SapienX AgentOS · AI apps and agents
+                    VideoRemix.vip · AI apps and agents
                   </div>
                  </div>
                </a>

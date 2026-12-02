@@ -44,7 +44,7 @@ const RagAsAServicePage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>RAG-as-a-Service — SapienX AgentOS</title>
+        <title>RAG-as-a-Service — VideoRemix.vip</title>
         <meta name="description" content="A production RAG service in under 50 lines." />
       </Helmet>
       <main className="pt-24 pb-20">

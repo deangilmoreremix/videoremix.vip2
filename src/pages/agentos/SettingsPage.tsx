@@ -295,7 +295,7 @@ const SettingsPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>Settings — SapienX AgentOS</title>
+        <title>Settings — VideoRemix.vip</title>
       </Helmet>
       <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6 sm:py-8">
         <PageHeader title="Settings" description="How the dashboard looks, and where everything else is configured." />

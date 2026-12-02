@@ -76,7 +76,7 @@ const StatefulChatPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>Llama3 Stateful Chat — SapienX AgentOS</title>
+        <title>Llama3 Stateful Chat — VideoRemix.vip</title>
         <meta name="description" content="Session-persistent chat with Llama 3." />
       </Helmet>
 

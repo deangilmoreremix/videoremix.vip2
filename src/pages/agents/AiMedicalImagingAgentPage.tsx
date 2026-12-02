@@ -66,7 +66,7 @@ const AiMedicalImagingAgentPage: React.FC = () => {
     return (
       <>
         <Helmet>
-          <title>AI Medical Imaging Agent — SapienX AgentOS</title>
+          <title>AI Medical Imaging Agent — VideoRemix.vip</title>
         </Helmet>
         <main className="pt-24 pb-20">
           <div className="container mx-auto px-4 max-w-3xl">
@@ -122,7 +122,7 @@ const AiMedicalImagingAgentPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>AI Medical Imaging Agent — SapienX AgentOS</title>
+        <title>AI Medical Imaging Agent — VideoRemix.vip</title>
         <meta name="description" content="Diagnostic analysis of X-rays and scans with Gemini." />
       </Helmet>
       <main className="pt-24 pb-20">

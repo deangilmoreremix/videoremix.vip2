@@ -71,7 +71,7 @@ const MixtureOfAgentsPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>Mixture of Agents — SapienX AgentOS</title>
+        <title>Mixture of Agents — VideoRemix.vip</title>
         <meta name="description" content="Multiple LLMs answer, one aggregates the best response." />
       </Helmet>
       <main className="pt-24 pb-20">

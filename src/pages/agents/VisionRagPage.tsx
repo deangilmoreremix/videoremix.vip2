@@ -93,7 +93,7 @@ const VisionRagPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>Vision RAG — SapienX AgentOS</title>
+        <title>Vision RAG — VideoRemix.vip</title>
         <meta name="description" content="Ask questions about images and PDF pages with Embed-4." />
       </Helmet>
       <main className="pt-24 pb-20">

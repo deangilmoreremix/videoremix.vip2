@@ -65,7 +65,7 @@ const OpenaiResearchAgentPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>OpenAI Research Agent — SapienX AgentOS</title>
+        <title>OpenAI Research Agent — VideoRemix.vip</title>
         <meta name="description" content="Multi-agent topic research with the OpenAI Agents SDK." />
       </Helmet>
 

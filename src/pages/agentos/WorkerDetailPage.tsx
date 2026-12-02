@@ -413,12 +413,12 @@ const WorkerDetailPage: React.FC = () => {
         {worker ? (
           <>
             <Helmet>
-              <title>{worker.name} — Workforce</title>
+              <title>{worker.name} — Workforce — VideoRemix.vip</title>
             </Helmet>
 
             <PageHeader
               breadcrumbs={[
-                { label: "AgentOS", to: "/dashboard/mission-control" },
+                { label: "AI Workforce", to: "/dashboard/mission-control" },
                 { label: "Workforce", to: "/dashboard/workforce" },
                 { label: worker.name },
               ]}

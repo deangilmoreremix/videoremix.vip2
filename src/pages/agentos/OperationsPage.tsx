@@ -169,7 +169,7 @@ const OperationsPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>Operations — SapienX AgentOS</title>
+        <title>Operations — VideoRemix.vip</title>
       </Helmet>
 
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">

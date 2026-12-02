@@ -92,7 +92,7 @@ const AppsPage: React.FC<{ surface: AppsSurface }> = ({ surface }) => {
   return (
     <>
       <Helmet>
-        <title>{title} — SapienX AgentOS</title>
+        <title>{title} — VideoRemix.vip</title>
       </Helmet>
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
         <PageHeader

@@ -65,7 +65,7 @@ const BrowserMcpAgentPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>Browser MCP Agent — SapienX AgentOS</title>
+        <title>Browser MCP Agent — VideoRemix.vip</title>
         <meta name="description" content="Drive a real browser with natural language over MCP." />
       </Helmet>
       <main className="pt-24 pb-20">

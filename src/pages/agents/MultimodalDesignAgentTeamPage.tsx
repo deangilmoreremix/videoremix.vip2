@@ -58,7 +58,7 @@ const MultimodalDesignAgentTeamPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>Multimodal Design Agent Team — SapienX AgentOS</title>
+        <title>Multimodal Design Agent Team — VideoRemix.vip</title>
         <meta name="description" content="Design critiques from a Gemini-powered expert panel." />
       </Helmet>
       <main className="pt-24 pb-20">

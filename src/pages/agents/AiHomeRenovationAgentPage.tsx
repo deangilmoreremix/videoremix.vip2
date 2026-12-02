@@ -93,7 +93,7 @@ const AiHomeRenovationAgentPage: React.FC = () => {
     return (
       <>
         <Helmet>
-          <title>AI Home Renovation Agent with Nano Banana Pro — SapienX AgentOS</title>
+          <title>AI Home Renovation Agent with Nano Banana Pro — VideoRemix.vip</title>
         </Helmet>
         <main className="pt-24 pb-20">
           <div className="container mx-auto px-4 max-w-3xl">
@@ -143,7 +143,7 @@ const AiHomeRenovationAgentPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>AI Home Renovation Agent with Nano Banana Pro — SapienX AgentOS</title>
+        <title>AI Home Renovation Agent with Nano Banana Pro — VideoRemix.vip</title>
         <meta name="description" content="Photos of your space in, renovation plan and photorealistic renders out." />
       </Helmet>
       <main className="pt-24 pb-20">

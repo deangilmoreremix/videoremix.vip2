@@ -138,13 +138,13 @@ const DashboardHomePage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>Home — SapienX AgentOS</title>
+        <title>Home — VideoRemix.vip</title>
       </Helmet>
 
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
         <div className="mb-6">
           <h1 className="font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-            {firstName ? `Welcome back, ${firstName}.` : "Welcome to SapienX AgentOS."}
+            {firstName ? `Welcome back, ${firstName}.` : "Welcome to VideoRemix.vip."}
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-white/50">
             Run any of 117 AI apps on your own OpenAI key, or hire agents to run them for you.

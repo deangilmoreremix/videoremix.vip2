@@ -59,7 +59,7 @@ const AgenticRagEmbeddingGemmaPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>Agentic RAG with Embedding Gemma — SapienX AgentOS</title>
+        <title>Agentic RAG with Embedding Gemma — VideoRemix.vip</title>
         <meta name="description" content="Fully local agentic RAG with EmbeddingGemma and Llama 3.2." />
       </Helmet>
       <main className="pt-24 pb-20">

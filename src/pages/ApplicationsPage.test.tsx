@@ -47,7 +47,7 @@ describe("ApplicationsPage — dashboard visibility & ownership gating", () => {
         <ApplicationsPage />
       </MemoryRouter>,
     );
-    expect(screen.getByText(/One SapienX application catalog/i)).toBeTruthy();
+    expect(screen.getByText(/One VideoRemix.vip application catalog/i)).toBeTruthy();
     expect(screen.getByText(/Sign in to access your apps/i)).toBeTruthy();
   });
 

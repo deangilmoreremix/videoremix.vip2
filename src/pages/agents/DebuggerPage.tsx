@@ -82,7 +82,7 @@ const DebuggerPage: React.FC = () => {
     return (
       <>
         <Helmet>
-          <title>Debug Results - Debugger</title>
+          <title>Debug Results - Debugger - VideoRemix.vip</title>
         </Helmet>
         <main className="pt-24 pb-20">
           <div className="container mx-auto px-4 max-w-3xl">

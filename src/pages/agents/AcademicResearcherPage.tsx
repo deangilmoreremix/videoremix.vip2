@@ -93,7 +93,7 @@ const AcademicResearcherPage: React.FC = () => {
     return (
       <>
         <Helmet>
-          <title>Results - Academic Researcher</title>
+          <title>Results - Academic Researcher - VideoRemix.vip</title>
         </Helmet>
         <main className="pt-24 pb-20">
           <div className="container mx-auto px-4 max-w-3xl">

@@ -116,7 +116,7 @@ const AiEmailGtmOutreachAgentPage: React.FC = () => {
     return (
       <>
         <Helmet>
-          <title>Email Results - AiEmailGtmOutreachAgent</title>
+          <title>Email Results - AiEmailGtmOutreachAgent - VideoRemix.vip</title>
         </Helmet>
         <main className="pt-24 pb-20">
           <div className="container mx-auto px-4 max-w-4xl">

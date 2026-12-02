@@ -21,7 +21,7 @@ const SignUpPage: React.FC = () => {
         <title>Sign Up | VideoRemix.vip</title>
         <meta
           name="description"
-          content="Create your SapienX AgentOS account on VideoRemix.vip: 117 AI apps and an AI workforce to run them."
+          content="Create your VideoRemix.vip account: 117 AI apps and an AI workforce to run them."
         />
       </Helmet>
 
@@ -69,7 +69,7 @@ const SignUpPage: React.FC = () => {
                     VideoRemix.vip
                   </span>
                   <div className="text-xs text-primary-300">
-                    SapienX AgentOS · AI apps and agents
+                    VideoRemix.vip · AI apps and agents
                   </div>
                  </div>
                </a>
