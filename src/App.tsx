@@ -183,6 +183,7 @@ const DataAnalystPage = lazy(() => import("./pages/agents/DataAnalystPage"));
 const AgentAppPage = lazy(() => import("./pages/agents/AppPage"));
 const AutonomousRagPage = lazy(() => import("./pages/agents/AutonomousRagPage"));
 const PersonalizerPage = lazy(() => import("./pages/PersonalizerPage"));
+const GlobalPersonalizerButton = lazy(() => import("./components/personalizer/GlobalPersonalizerButton"));
 const BlogToPodcastAgentPage = lazy(() => import("./pages/agents/BlogToPodcastAgentPage"));
 const BrowserMcpAgentPage = lazy(() => import("./pages/agents/BrowserMcpAgentPage"));
 const ChatWithGithubPage = lazy(() => import("./pages/agents/ChatWithGithubPage"));
