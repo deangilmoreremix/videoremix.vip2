@@ -74,7 +74,7 @@ const ChatWithGithubPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>Chat with GitHub (GPT &amp; Llama3) — SapienX AgentOS</title>
+        <title>Chat with GitHub (GPT &amp; Llama3) — VideoRemix.vip</title>
         <meta name="description" content="Any repo, answered in 30 lines of RAG." />
       </Helmet>
       <main className="pt-24 pb-20">

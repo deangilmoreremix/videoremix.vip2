@@ -82,7 +82,7 @@ const AiDeepResearchAgentPage: React.FC = () => {
     return (
       <>
         <Helmet>
-          <title>AI Deep Research Agent — SapienX AgentOS</title>
+          <title>AI Deep Research Agent — VideoRemix.vip</title>
         </Helmet>
         <main className="pt-24 pb-20">
           <div className="container mx-auto px-4 max-w-4xl">
@@ -131,7 +131,7 @@ const AiDeepResearchAgentPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>AI Deep Research Agent — SapienX AgentOS</title>
+        <title>AI Deep Research Agent — VideoRemix.vip</title>
         <meta name="description" content="Comprehensive web research with the OpenAI Agents SDK and Firecrawl." />
       </Helmet>
       <main className="pt-24 pb-20">

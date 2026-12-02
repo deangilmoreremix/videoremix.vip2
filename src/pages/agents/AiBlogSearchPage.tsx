@@ -65,7 +65,7 @@ const AiBlogSearchPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>AI Blog Search (RAG) — SapienX AgentOS</title>
+        <title>AI Blog Search (RAG) — VideoRemix.vip</title>
         <meta name="description" content="Agentic search over blog content, built on LangGraph." />
       </Helmet>
       <main className="pt-24 pb-20">

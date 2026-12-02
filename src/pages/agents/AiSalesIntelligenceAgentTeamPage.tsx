@@ -93,7 +93,7 @@ const AiSalesIntelligenceAgentTeamPage: React.FC = () => {
     return (
       <>
         <Helmet>
-          <title>AI Sales Intelligence Agent Team — SapienX AgentOS</title>
+          <title>AI Sales Intelligence Agent Team — VideoRemix.vip</title>
         </Helmet>
         <main className="pt-24 pb-20">
           <div className="container mx-auto px-4 max-w-3xl">
@@ -143,7 +143,7 @@ const AiSalesIntelligenceAgentTeamPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>AI Sales Intelligence Agent Team — SapienX AgentOS</title>
+        <title>AI Sales Intelligence Agent Team — VideoRemix.vip</title>
         <meta name="description" content="Generates competitive sales battle cards in real time." />
       </Helmet>
       <main className="pt-24 pb-20">

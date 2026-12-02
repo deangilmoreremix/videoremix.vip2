@@ -134,7 +134,7 @@ const AiRealEstateAgentTeamPage: React.FC = () => {
     return (
       <>
         <Helmet>
-          <title>AI Real Estate Agent Team — SapienX AgentOS</title>
+          <title>AI Real Estate Agent Team — VideoRemix.vip</title>
         </Helmet>
         <main className="pt-24 pb-20">
           <div className="container mx-auto px-4 max-w-4xl">
@@ -188,7 +188,7 @@ const AiRealEstateAgentTeamPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>AI Real Estate Agent Team — SapienX AgentOS</title>
+        <title>AI Real Estate Agent Team — VideoRemix.vip</title>
         <meta name="description" content="Property search, market analysis, and recommendations." />
       </Helmet>
       <main className="pt-24 pb-20">

@@ -81,7 +81,7 @@ const WorkforcePage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>Workforce — SapienX AgentOS</title>
+        <title>Workforce — VideoRemix.vip</title>
       </Helmet>
 
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">

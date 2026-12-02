@@ -75,7 +75,7 @@ const Ag2AdaptiveResearchTeamPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>AG2 Adaptive Research Team — SapienX AgentOS</title>
+        <title>AG2 Adaptive Research Team — VideoRemix.vip</title>
         <meta name="description" content="Agent teamwork with routing and fallback, built on AG2." />
       </Helmet>
       <main className="pt-24 pb-20">

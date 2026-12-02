@@ -138,7 +138,7 @@ const ApprovalsPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>Approvals — SapienX AgentOS</title>
+        <title>Approvals — VideoRemix.vip</title>
       </Helmet>
 
       <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-8">

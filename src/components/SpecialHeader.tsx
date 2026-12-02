@@ -70,7 +70,7 @@ const SpecialHeader: React.FC<SpecialHeaderProps> = ({ topOffset = 0 }) => {
                 VideoRemix.vip
               </span>
               <div className="text-xs text-primary-300">
-                SAPIENX AGENTOS
+                117 AI APPS · AI WORKFORCE
               </div>
             </div>
           </Link>
@@ -104,13 +104,13 @@ const SpecialHeader: React.FC<SpecialHeaderProps> = ({ topOffset = 0 }) => {
           >
             Dashboard
           </Link>
-          {/* The AgentOS workforce section is otherwise unreachable: nothing
+          {/* The AI workforce section is otherwise unreachable: nothing
               in the product pointed at it. */}
           <Link
             to="/dashboard/mission-control"
             className="text-white/80 hover:text-white px-3 py-2 text-sm font-medium"
           >
-            AgentOS
+            AI Workforce
           </Link>
           <Link
             to="/faq"
@@ -207,7 +207,7 @@ const SpecialHeader: React.FC<SpecialHeaderProps> = ({ topOffset = 0 }) => {
                 className="block text-white hover:bg-gray-800 px-3 py-2 rounded-md"
                 onClick={() => setMobileMenuOpen(false)}
               >
-                AgentOS
+                AI Workforce
               </Link>
 
               <Link

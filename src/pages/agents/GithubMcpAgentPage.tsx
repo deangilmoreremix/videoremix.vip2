@@ -70,7 +70,7 @@ const GithubMcpAgentPage: React.FC = () => {
     return (
       <>
         <Helmet>
-          <title>GitHub MCP Agent — SapienX AgentOS</title>
+          <title>GitHub MCP Agent — VideoRemix.vip</title>
         </Helmet>
         <main className="pt-24 pb-20">
           <div className="container mx-auto px-4 max-w-3xl">
@@ -112,7 +112,7 @@ const GithubMcpAgentPage: React.FC = () => {
     return (
       <>
         <Helmet>
-          <title>GitHub MCP Agent — SapienX AgentOS</title>
+          <title>GitHub MCP Agent — VideoRemix.vip</title>
         </Helmet>
         <main className="pt-24 pb-20">
           <div className="container mx-auto px-4 max-w-3xl">

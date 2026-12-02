@@ -97,7 +97,7 @@ export function agentosErrorMessage(error: unknown): string {
 
   if (code === "PGRST106" || /only the following schemas are exposed/i.test(message)) {
     return (
-      `The "agentos" schema is not exposed to PostgREST, so AgentOS data cannot be read. ` +
+      `The "agentos" schema is not exposed to PostgREST, so dashboard data cannot be read. ` +
       `Add it to the project's exposed schemas (Settings → API → Exposed schemas, or run ` +
       `supabase/migrations/20261012120700_agentos_expose_schema.sql) and verify with ` +
       `scripts/agentos-verify-exposure.sh. Original error: ${message}`
@@ -106,7 +106,7 @@ export function agentosErrorMessage(error: unknown): string {
 
   if (code === "PGRST205" || /could not find the table/i.test(message)) {
     return (
-      `AgentOS could not find the table in the "agentos" schema. Original error: ${message}`
+      `The dashboard could not find the table in the "agentos" schema. Original error: ${message}`
     );
   }
 

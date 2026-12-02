@@ -62,7 +62,7 @@ const ApplicationsPage: React.FC = () => {
               VideoRemix App Library
             </div>
             <h1 className="text-4xl md:text-5xl font-bold">
-              One SapienX application catalog.
+              One VideoRemix.vip application catalog.
             </h1>
             <p className="mt-4 text-gray-400 max-w-3xl mx-auto">
               Browse all {TOTAL_APP_COUNT} unique applications: {AWESOME_LLM_APP_COUNT} Awesome LLM products plus {VIDEOREMIX_EXTRA_APP_COUNT} additional VideoRemix apps.

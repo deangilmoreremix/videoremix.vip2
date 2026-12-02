@@ -62,7 +62,7 @@ const AiCompetitorIntelligenceAgentTeamPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>AI Competitor Intelligence Agent Team — SapienX AgentOS</title>
+        <title>AI Competitor Intelligence Agent Team — VideoRemix.vip</title>
         <meta name="description" content="Structured competitor teardowns built from their own websites." />
       </Helmet>
       <main className="pt-24 pb-20">

@@ -65,7 +65,7 @@ const AgenticRagWithReasoningPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>Agentic RAG with Reasoning — SapienX AgentOS</title>
+        <title>Agentic RAG with Reasoning — VideoRemix.vip</title>
         <meta name="description" content="Watch the agent's step-by-step reasoning as it retrieves." />
       </Helmet>
       <main className="pt-24 pb-20">

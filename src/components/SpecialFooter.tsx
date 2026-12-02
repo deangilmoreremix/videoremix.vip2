@@ -73,7 +73,7 @@ const SpecialFooter: React.FC = () => {
               </span>
             </div>
             <p className="mb-4">
-              SapienX AgentOS: 117 open-source AI apps and an AI workforce that runs them, on your own OpenAI key.
+              VideoRemix.vip: 117 open-source AI apps and an AI workforce that runs them, on your own OpenAI key.
             </p>
 
             {/* Social Media */}

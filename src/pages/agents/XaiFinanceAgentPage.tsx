@@ -45,7 +45,7 @@ const XaiFinanceAgentPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>xAI Finance Agent — SapienX AgentOS</title>
+        <title>xAI Finance Agent — VideoRemix.vip</title>
         <meta name="description" content="Real-time stock analysis powered by Grok." />
       </Helmet>
 

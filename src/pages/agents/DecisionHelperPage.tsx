@@ -93,7 +93,7 @@ const DecisionHelperPage: React.FC = () => {
     return (
       <>
         <Helmet>
-          <title>Results - Decision Helper</title>
+          <title>Results - Decision Helper - VideoRemix.vip</title>
         </Helmet>
         <main className="pt-24 pb-20">
           <div className="container mx-auto px-4 max-w-3xl">

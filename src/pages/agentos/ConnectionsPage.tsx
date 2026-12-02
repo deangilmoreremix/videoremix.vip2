@@ -188,7 +188,7 @@ const ConnectionsPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>Connections — SapienX AgentOS</title>
+        <title>Connections — VideoRemix.vip</title>
       </Helmet>
 
       <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">

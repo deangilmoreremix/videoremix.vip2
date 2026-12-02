@@ -44,9 +44,9 @@ function debugDynamicImport<T>(
 }
 
 // Lazy loaded components for better performance
-// The SapienX AgentOS landing page. The earlier marketing-personalization page
+// The VideoRemix.vip landing page. The earlier marketing-personalization page
 // (components/premium/LandingPage) is no longer routed.
-const LandingPage = lazy(debugDynamicImport(() => import("./pages/SapienXLandingPage"), "LandingPage"));
+const LandingPage = lazy(debugDynamicImport(() => import("./pages/LandingPage"), "LandingPage"));
 const AppPage = lazy(() => import("./pages/AppPage"));
 
 // Generic pages

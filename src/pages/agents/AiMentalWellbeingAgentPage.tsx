@@ -73,7 +73,7 @@ const AiMentalWellbeingAgentPage: React.FC = () => {
     return (
       <>
         <Helmet>
-          <title>AI Mental Wellbeing Agent — SapienX AgentOS</title>
+          <title>AI Mental Wellbeing Agent — VideoRemix.vip</title>
         </Helmet>
         <main className="pt-24 pb-20">
           <div className="container mx-auto px-4 max-w-3xl">
@@ -133,7 +133,7 @@ const AiMentalWellbeingAgentPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>AI Mental Wellbeing Agent — SapienX AgentOS</title>
+        <title>AI Mental Wellbeing Agent — VideoRemix.vip</title>
         <meta name="description" content="A coordinated agent team for mental health support plans." />
       </Helmet>
       <main className="pt-24 pb-20">

@@ -134,7 +134,7 @@ const AiServicesAgencyPage: React.FC = () => {
     return (
       <>
         <Helmet>
-          <title>AI Services Agency (CrewAI) — SapienX AgentOS</title>
+          <title>AI Services Agency (CrewAI) — VideoRemix.vip</title>
         </Helmet>
         <main className="pt-24 pb-20">
           <div className="container mx-auto px-4 max-w-4xl">
@@ -182,7 +182,7 @@ const AiServicesAgencyPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>AI Services Agency (CrewAI) — SapienX AgentOS</title>
+        <title>AI Services Agency (CrewAI) — VideoRemix.vip</title>
         <meta name="description" content="A digital agency that scopes and plans your software project." />
       </Helmet>
       <main className="pt-24 pb-20">

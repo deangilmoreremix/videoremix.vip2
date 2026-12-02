@@ -86,7 +86,7 @@ const VoiceRagOpenaisdkPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>Voice RAG Agent (OpenAI SDK) — SapienX AgentOS</title>
+        <title>Voice RAG Agent (OpenAI SDK) — VideoRemix.vip</title>
         <meta name="description" content="Ask your PDFs questions, hear the answers." />
       </Helmet>
       <main className="pt-24 pb-20">
