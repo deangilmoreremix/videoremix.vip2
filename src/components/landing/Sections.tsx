@@ -73,16 +73,19 @@ export const Hero: React.FC<{ total: number }> = ({ total }) => (
 
     <div className="lp-float relative mx-auto mt-14 max-w-5xl">
       <figure className="agentos-panel lp-orbit overflow-hidden rounded-2xl" style={{ boxShadow: "var(--shadow-glow)" }}>
-        <img
-          src="/landing/mission-control.jpg"
-          alt="SapienX AgentOS Mission Control: agents linked to the missions they work on"
-          width={1440}
-          height={900}
-          // @ts-expect-error fetchpriority is valid HTML but not yet in React's types
-          fetchpriority="high"
-          decoding="async"
-          className="block h-auto w-full"
-        />
+        <picture>
+          <source srcSet="/landing/mission-control.webp" type="image/webp" />
+          <img
+            src="/landing/mission-control.jpg"
+            alt="SapienX AgentOS Mission Control: agents linked to the missions they work on"
+            width={1440}
+            height={900}
+            // @ts-expect-error fetchpriority is valid HTML but not yet in React's types
+            fetchpriority="high"
+            decoding="async"
+            className="block h-auto w-full"
+          />
+        </picture>
       </figure>
     </div>
     <div className="lp-scroll-cue mx-auto mt-8 h-8 w-5 rounded-full border border-white/25" aria-hidden="true">
@@ -203,16 +206,18 @@ export const Gallery: React.FC<{ shots: Shot[] }> = ({ shots }) => {
         </div>
       </div>
       <figure className="agentos-panel mt-4 overflow-hidden rounded-2xl" style={{ boxShadow: "var(--shadow-glow)" }}>
-        <img
-          key={shot.src}
-          src={shot.src}
-          alt={shot.alt}
-          width={1440}
-          height={900}
-          loading="lazy"
-          decoding="async"
-          className="lp-shot-in block h-auto w-full"
-        />
+        <picture key={shot.src}>
+          <source srcSet={shot.src.replace(/\.jpg$/, ".webp")} type="image/webp" />
+          <img
+            src={shot.src}
+            alt={shot.alt}
+            width={1440}
+            height={900}
+            loading="lazy"
+            decoding="async"
+            className="lp-shot-in block h-auto w-full"
+          />
+        </picture>
       </figure>
     </div>
   );

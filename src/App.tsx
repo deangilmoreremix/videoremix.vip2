@@ -669,8 +669,8 @@ function App() {
     return (
      <>
       <Helmet>
-        <title>VideoRemix.vip - AI-Powered Marketing Personalization Platform</title>
-        <meta name="description" content="Create personalized marketing content that converts with AI-powered tools. Transform your campaigns with VideoRemix.vip's marketing personalization platform." />
+        <title>VideoRemix.vip | SapienX AgentOS: AI apps and an AI workforce</title>
+        <meta name="description" content="Run open-source AI apps with your own OpenAI key, or let SapienX AgentOS agents run them for you: on request, on a schedule, or chained in missions." />
       </Helmet>
       <div className="flex flex-col min-h-screen bg-gray-900 text-white">
 

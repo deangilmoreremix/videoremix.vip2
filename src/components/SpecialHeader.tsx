@@ -32,12 +32,17 @@ const DeferredSearch: React.FC = () => {
       requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
       cancelIdleCallback?: (id: number) => void;
     };
-    if (w.requestIdleCallback) {
-      const id = w.requestIdleCallback(() => setReady(true), { timeout: 6000 });
-      return () => w.cancelIdleCallback?.(id);
-    }
-    const t = window.setTimeout(() => setReady(true), 4000);
-    return () => window.clearTimeout(t);
+    // "Idle" fires almost immediately after load, which would still pull the
+    // catalog chunk during the first seconds. Wait first, then use idle time.
+    let idleId = 0;
+    const t = window.setTimeout(() => {
+      if (w.requestIdleCallback) idleId = w.requestIdleCallback(() => setReady(true), { timeout: 4000 });
+      else setReady(true);
+    }, 5000);
+    return () => {
+      window.clearTimeout(t);
+      if (idleId) w.cancelIdleCallback?.(idleId);
+    };
   }, []);
   if (!ready) return <SearchPlaceholder onWake={() => setReady(true)} />;
   return (

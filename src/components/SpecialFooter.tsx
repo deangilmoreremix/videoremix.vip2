@@ -8,8 +8,6 @@ import {
   Linkedin,
   Youtube,
   Mail,
-  Phone,
-  MapPin,
   Shield,
   Globe,
 } from "lucide-react";

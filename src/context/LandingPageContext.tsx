@@ -92,12 +92,16 @@ const LandingPageProvider: React.FC<LandingPageProviderProps> = ({
         requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
         cancelIdleCallback?: (id: number) => void;
       });
-      if (idle.requestIdleCallback) {
-        const id = idle.requestIdleCallback(() => void fetchContent(), { timeout: 5000 });
-        return () => idle.cancelIdleCallback?.(id);
-      }
-      const t = window.setTimeout(() => void fetchContent(), 2500);
-      return () => window.clearTimeout(t);
+      // "Idle" fires right after load, so wait a few seconds first.
+      let idleId = 0;
+      const t = window.setTimeout(() => {
+        if (idle.requestIdleCallback) idleId = idle.requestIdleCallback(() => void fetchContent(), { timeout: 4000 });
+        else void fetchContent();
+      }, 5000);
+      return () => {
+        window.clearTimeout(t);
+        if (idleId) idle.cancelIdleCallback?.(idleId);
+      };
     }
     void fetchContent();
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -24,7 +24,7 @@ const DEV_PORT = 8080;
 
 export default defineConfig({
   testDir: "./tests/agentos",
-  testMatch: /e2e-agentos\.spec\.ts$/,
+  testMatch: /e2e-(agentos|landing)\.spec\.ts$/,
   timeout: 30_000,
   expect: { timeout: 7_000 },
   fullyParallel: true,
