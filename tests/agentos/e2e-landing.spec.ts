@@ -25,10 +25,10 @@ test.describe("landing page", () => {
 
   test("gallery tabs switch the screenshot", async ({ page }) => {
     await page.goto("/");
-    const tab = page.getByRole("tab", { name: "Dashboard" });
+    const tab = page.getByRole("button", { name: "Dashboard", exact: true });
     await tab.scrollIntoViewIfNeeded();
     await tab.click();
-    await expect(tab).toHaveAttribute("aria-selected", "true");
+    await expect(tab).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator('img[src="/landing/dashboard-home.jpg"]')).toBeVisible();
   });
 

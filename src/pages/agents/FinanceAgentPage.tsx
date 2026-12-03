@@ -197,7 +197,7 @@ const FinanceAgentPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>AI Finance Agent Team — SapienX AgentOS</title>
+        <title>AI Finance Agent Team — VideoRemix.vip</title>
         <meta
           name="description"
           content="A financial analyst team in 20 lines of Python."

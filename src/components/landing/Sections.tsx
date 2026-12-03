@@ -77,7 +77,7 @@ export const Hero: React.FC<{ total: number }> = ({ total }) => (
           <source srcSet="/landing/mission-control.webp" type="image/webp" />
           <img
             src="/landing/mission-control.jpg"
-            alt="SapienX AgentOS Mission Control: agents linked to the missions they work on"
+            alt="VideoRemix.vip Mission Control: agents linked to the missions they work on"
             width={1440}
             height={900}
             // @ts-expect-error fetchpriority is valid HTML but not yet in React's types
@@ -181,12 +181,11 @@ export const Gallery: React.FC<{ shots: Shot[] }> = ({ shots }) => {
   return (
     <div className="mt-10">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Screens">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Screens">
           {shots.map((s, i) => (
             <button
               key={s.src}
-              role="tab"
-              aria-selected={i === index}
+              aria-pressed={i === index}
               onClick={() => setIndex(i)}
               className={`rounded-full border px-3 py-1.5 text-xs transition ${
                 i === index ? "border-agentos-brand bg-agentos-brand/15 text-white" : "border-white/10 text-white/60 hover:text-white"
@@ -331,7 +330,7 @@ export const Faq: React.FC<{ items: { q: string; a: string }[]; visible?: number
             {q}
             <Plus className={`h-4 w-4 shrink-0 text-white/40 transition-transform ${open === i ? "rotate-45" : ""}`} aria-hidden="true" />
           </button>
-          <div id={`faq-${i}`} className="lp-faq-body" data-open={open === i}>
+          <div id={`faq-${i}`} className="lp-faq-body" data-open={open === i} aria-hidden={open !== i}>
             <div>
               <p className="px-5 pb-5 text-sm leading-relaxed text-white/60">{a}</p>
             </div>

@@ -55,7 +55,7 @@ const RagChainPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>Basic RAG Chain — SapienX AgentOS</title>
+        <title>Basic RAG Chain — VideoRemix.vip</title>
         <meta name="description" content="The minimal retrieval pipeline, applied to pharma research." />
       </Helmet>
       <main className="pt-24 pb-20">

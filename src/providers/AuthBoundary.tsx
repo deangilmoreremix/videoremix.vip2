@@ -20,11 +20,39 @@ import { hasClerkSessionHint } from "./clerkSessionHint";
 
 let fullAuthModule: Promise<typeof import("./FullAuth")> | null = null;
 const loadFullAuth = () => (fullAuthModule ??= import("./FullAuth"));
+// React.lazy keeps a rejected import forever, so when the chunk fails to load
+// the only reliable recovery is a reload of the current URL (see FullAuthError).
 const FullAuth = lazy(loadFullAuth);
 
 /** True when the landing page can run without Clerk. Exported for tests. */
 export const needsFullAuth = (pathname: string, cookieString?: string): boolean =>
   pathname !== "/" || hasClerkSessionHint(cookieString);
+
+/** Shown when the auth chunk could not be downloaded. Reloading is the retry. */
+class FullAuthErrorBoundary extends React.Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch() {
+    fullAuthModule = null;
+  }
+  render() {
+    if (!this.state.failed) return this.props.children;
+    return (
+      <div role="alert" style={{ padding: "4rem 1rem", textAlign: "center", color: "#fff", background: "#0b1020", minHeight: "100vh" }}>
+        <p>Something went wrong while loading sign-in.</p>
+        <button
+          type="button"
+          onClick={() => window.location.reload()}
+          style={{ marginTop: "1rem", padding: "0.6rem 1.2rem", borderRadius: 8, background: "#e6007a", color: "#fff" }}
+        >
+          Reload page
+        </button>
+      </div>
+    );
+  }
+}
 
 export const AuthBoundary: React.FC<{ children: ReactNode; fallback: ReactNode }> = ({ children, fallback }) => {
   const { pathname } = useLocation();
@@ -40,7 +68,13 @@ export const AuthBoundary: React.FC<{ children: ReactNode; fallback: ReactNode }
   // after the first interaction, or after a few seconds.
   useEffect(() => {
     if (full) return;
-    const warm = () => void loadFullAuth();
+    // A failed warm-up is harmless: the landing page does not need Clerk, and
+    // a navigation that does will load it (and report its own failure).
+    const warm = () => {
+      loadFullAuth().catch(() => {
+        fullAuthModule = null;
+      });
+    };
     const timer = window.setTimeout(warm, 6000);
     const events = ["pointerdown", "keydown", "touchstart"] as const;
     events.forEach((e) => window.addEventListener(e, warm, { once: true, passive: true }));
@@ -52,8 +86,10 @@ export const AuthBoundary: React.FC<{ children: ReactNode; fallback: ReactNode }
 
   if (!full) return <AnonymousAuthProvider>{children}</AnonymousAuthProvider>;
   return (
-    <Suspense fallback={fallback}>
-      <FullAuth>{children}</FullAuth>
-    </Suspense>
+    <FullAuthErrorBoundary>
+      <Suspense fallback={fallback}>
+        <FullAuth>{children}</FullAuth>
+      </Suspense>
+    </FullAuthErrorBoundary>
   );
 };

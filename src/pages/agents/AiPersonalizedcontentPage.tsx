@@ -93,7 +93,7 @@ const AiPersonalizedcontentPage: React.FC = () => {
     return (
       <>
         <Helmet>
-          <title>Results - AI Personalized Content</title>
+          <title>Results - AI Personalized Content - VideoRemix.vip</title>
         </Helmet>
         <main className="pt-24 pb-20">
           <div className="container mx-auto px-4 max-w-3xl">

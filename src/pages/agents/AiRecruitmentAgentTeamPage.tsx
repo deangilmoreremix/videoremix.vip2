@@ -88,7 +88,7 @@ const AiRecruitmentAgentTeamPage: React.FC = () => {
     return (
       <>
         <Helmet>
-          <title>AI Recruitment Agent Team — SapienX AgentOS</title>
+          <title>AI Recruitment Agent Team — VideoRemix.vip</title>
         </Helmet>
         <main className="pt-24 pb-20">
           <div className="container mx-auto px-4 max-w-3xl">
@@ -145,7 +145,7 @@ const AiRecruitmentAgentTeamPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>AI Recruitment Agent Team — SapienX AgentOS</title>
+        <title>AI Recruitment Agent Team — VideoRemix.vip</title>
         <meta name="description" content="Resume screening to interview scheduling, end to end." />
       </Helmet>
       <main className="pt-24 pb-20">

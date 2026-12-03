@@ -120,7 +120,7 @@ const AiLifeInsuranceAdvisorAgentPage: React.FC = () => {
     return (
       <>
         <Helmet>
-          <title>Insurance Analysis - AiLifeInsuranceAdvisorAgent</title>
+          <title>Insurance Analysis - AiLifeInsuranceAdvisorAgent - VideoRemix.vip</title>
         </Helmet>
         <main className="pt-24 pb-20">
           <div className="container mx-auto px-4 max-w-4xl">

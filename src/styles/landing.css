@@ -1,4 +1,4 @@
-/* Landing page ("/") only. Imported by SapienXLandingPage; nothing else loads it.
+/* Landing page ("/") only. Imported by LandingPage; nothing else loads it.
  *
  * Motion is CSS keyframes on transform/opacity, the same approach as the
  * AgentOS reference page: no animation library runs on this route. Every loop

@@ -242,12 +242,12 @@ const WorkspaceDetailPage: React.FC = () => {
         {workspace ? (
           <>
             <Helmet>
-              <title>{workspace.name} — Workspaces</title>
+              <title>{workspace.name} — Workspaces — VideoRemix.vip</title>
             </Helmet>
 
             <PageHeader
               breadcrumbs={[
-                { label: "AgentOS", to: "/dashboard/mission-control" },
+                { label: "AI Workforce", to: "/dashboard/mission-control" },
                 { label: "Workspaces", to: "/dashboard/workspaces" },
                 { label: workspace.name },
               ]}

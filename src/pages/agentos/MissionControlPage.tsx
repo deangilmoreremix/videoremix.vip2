@@ -9,7 +9,7 @@ import { MissionControlShell } from "../../components/agentos/mission-control";
 const MissionControlPage: React.FC = () => (
   <>
     <Helmet>
-      <title>Mission Control — SapienX AgentOS</title>
+      <title>Mission Control — VideoRemix.vip</title>
     </Helmet>
     <h1 className="sr-only">Mission Control</h1>
     <MissionControlShell />

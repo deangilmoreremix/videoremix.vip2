@@ -70,7 +70,7 @@ const AiMemeGeneratorAgentBrowserusePage: React.FC = () => {
     return (
       <>
         <Helmet>
-          <title>AI Meme Generator Agent (Browser) — SapienX AgentOS</title>
+          <title>AI Meme Generator Agent (Browser) — VideoRemix.vip</title>
         </Helmet>
         <main className="pt-24 pb-20">
           <div className="container mx-auto px-4 max-w-3xl">
@@ -124,7 +124,7 @@ const AiMemeGeneratorAgentBrowserusePage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>AI Meme Generator Agent (Browser) — SapienX AgentOS</title>
+        <title>AI Meme Generator Agent (Browser) — VideoRemix.vip</title>
         <meta name="description" content="Makes memes by driving a real browser, not an image API." />
       </Helmet>
       <main className="pt-24 pb-20">

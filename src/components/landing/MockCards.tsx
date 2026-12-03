@@ -21,7 +21,7 @@ export const DeployCard: React.FC = () => (
     <div className="relative mt-4 h-6 text-sm">
       <span className="lp-deploy-loading absolute inset-0 text-white/55">Setting things up...</span>
       <span className="lp-deploy-live absolute inset-0 inline-flex items-center gap-1.5 font-semibold text-emerald-400">
-        <Check className="h-4 w-4" aria-hidden="true" /> AgentOS is ready
+        <Check className="h-4 w-4" aria-hidden="true" /> Your workspace is ready
       </span>
     </div>
   </div>

@@ -93,7 +93,7 @@ const RagFailureDiagnosticsClinicPage: React.FC = () => {
     return (
       <>
         <Helmet>
-          <title>Results - RAG Failure Diagnostics Clinic</title>
+          <title>Results - RAG Failure Diagnostics Clinic - VideoRemix.vip</title>
         </Helmet>
         <main className="pt-24 pb-20">
           <div className="container mx-auto px-4 max-w-3xl">

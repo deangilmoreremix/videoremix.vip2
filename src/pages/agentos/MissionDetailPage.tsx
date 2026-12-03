@@ -341,12 +341,12 @@ const MissionDetailPage: React.FC = () => {
         {mission ? (
           <>
             <Helmet>
-              <title>{mission.title} — Mission</title>
+              <title>{mission.title} — Mission — VideoRemix.vip</title>
             </Helmet>
 
             <PageHeader
               breadcrumbs={[
-                { label: "AgentOS", to: "/dashboard/mission-control" },
+                { label: "AI Workforce", to: "/dashboard/mission-control" },
                 { label: "Missions", to: "/dashboard/missions" },
                 { label: mission.title },
               ]}

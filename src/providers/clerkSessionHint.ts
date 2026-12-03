@@ -9,7 +9,7 @@
 // authentication check: nothing is authorised on it, and a wrong "no" only
 // means the real providers load when the visitor goes to another page.
 
-const COOKIE = /^(__client_uat|__session)(_[A-Za-z0-9]+)?$/;
+const COOKIE = /^(__client_uat|__session)(_[A-Za-z0-9_-]+)?$/;
 
 export const hasClerkSessionHint = (cookieString?: string): boolean => {
   const raw = cookieString ?? (typeof document === "undefined" ? "" : document.cookie);

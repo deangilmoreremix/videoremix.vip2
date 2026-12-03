@@ -28,7 +28,7 @@ describe("hasClerkSessionHint", () => {
 
   it("ignores empty values and look-alike names", () => {
     expect(hasClerkSessionHint("__session=")).toBe(false);
-    expect(hasClerkSessionHint("my__session=abc; __client_uat_x_y=5")).toBe(false);
+    expect(hasClerkSessionHint("my__session=abc; __client_uatx=5")).toBe(false);
   });
 });
 
@@ -45,5 +45,13 @@ describe("needsFullAuth", () => {
     for (const path of ["/signin", "/signup", "/dashboard", "/pricing", "/apps", "/admin"]) {
       expect(needsFullAuth(path, "")).toBe(true);
     }
+  });
+});
+
+describe("hasClerkSessionHint with URL-safe suffixes", () => {
+  it("accepts - and _ in the cookie suffix", () => {
+    expect(hasClerkSessionHint("__session_ab-c_D=jwt")).toBe(true);
+    expect(hasClerkSessionHint("__client_uat_Wj-p_Z=1700000000")).toBe(true);
+    expect(hasClerkSessionHint("__client_uat_Wj-p_Z=0")).toBe(false);
   });
 });

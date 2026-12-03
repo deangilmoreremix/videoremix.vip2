@@ -147,7 +147,7 @@ const AiHealthFitnessAgentPage: React.FC = () => {
     return (
       <>
         <Helmet>
-          <title>AI Health &amp; Fitness Agent — SapienX AgentOS</title>
+          <title>AI Health &amp; Fitness Agent — VideoRemix.vip</title>
         </Helmet>
         <main className="pt-24 pb-20">
           <div className="container mx-auto px-4 max-w-4xl">
@@ -204,7 +204,7 @@ const AiHealthFitnessAgentPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>AI Health &amp; Fitness Agent — SapienX AgentOS</title>
+        <title>AI Health &amp; Fitness Agent — VideoRemix.vip</title>
         <meta name="description" content="Tailored diet and workout plans from your goals." />
       </Helmet>
       <main className="pt-24 pb-20">

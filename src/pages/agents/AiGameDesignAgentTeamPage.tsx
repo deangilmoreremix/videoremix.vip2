@@ -212,7 +212,7 @@ const AiGameDesignAgentTeamPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>AI Game Design Agent Team — SapienX AgentOS</title>
+        <title>AI Game Design Agent Team — VideoRemix.vip</title>
         <meta name="description" content="Full game concepts from a swarm of design specialists." />
       </Helmet>
       <main className="pt-24 pb-20">

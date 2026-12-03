@@ -73,7 +73,7 @@ const ChatWithGmailPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>Chat with Gmail — SapienX AgentOS</title>
+        <title>Chat with Gmail — VideoRemix.vip</title>
         <meta name="description" content="Ask your inbox questions." />
       </Helmet>
       <main className="pt-24 pb-20">

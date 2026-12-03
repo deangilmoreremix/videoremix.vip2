@@ -64,7 +64,7 @@ const Ai3dpygameR1Page: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>AI 3D Pygame Agent — SapienX AgentOS</title>
+        <title>AI 3D Pygame Agent — VideoRemix.vip</title>
         <meta name="description" content="DeepSeek R1 writes PyGame code, browser agents run it live." />
       </Helmet>
       <main className="pt-24 pb-20">

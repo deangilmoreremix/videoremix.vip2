@@ -38,10 +38,10 @@ const Brand: React.FC<{ expanded: boolean }> = ({ expanded }) => (
   <Link
     to="/dashboard"
     className="flex h-14 shrink-0 items-center gap-3 px-3"
-    aria-label="AgentOS home"
+    aria-label="VideoRemix.vip dashboard home"
   >
     <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-agentos-brand font-display text-sm font-bold text-white shadow-[0_0_24px_hsl(345_100%_49%/0.45)]">
-      A
+      V
     </span>
     <span
       className={cn(
@@ -49,7 +49,7 @@ const Brand: React.FC<{ expanded: boolean }> = ({ expanded }) => (
         expanded ? "opacity-100" : "opacity-0",
       )}
     >
-      Agent<span className="text-agentos-brand">OS</span>
+      VideoRemix<span className="text-agentos-brand">.vip</span>
     </span>
   </Link>
 );

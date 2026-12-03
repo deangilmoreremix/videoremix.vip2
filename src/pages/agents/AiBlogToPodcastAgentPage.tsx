@@ -59,7 +59,7 @@ const AiBlogToPodcastAgentPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>AI Blog to Podcast Agent — SapienX AgentOS</title>
+        <title>AI Blog to Podcast Agent — VideoRemix.vip</title>
         <meta name="description" content="Turn any blog URL into a narrated podcast episode." />
       </Helmet>
       <main className="pt-24 pb-20">

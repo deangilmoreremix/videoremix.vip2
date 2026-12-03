@@ -1,10 +1,10 @@
-// src/pages/SapienXLandingPage.tsx
+// src/pages/LandingPage.tsx
 //
-// Route: / — the landing page for SapienX AgentOS on VideoRemix.vip.
+// Route: / — the VideoRemix.vip landing page.
 //
 // The product is two things in one dashboard: 117 open-source AI apps (the
 // awesome-llm-apps collection, converted to run in the browser) that anyone
-// can run with their own OpenAI key, and an AI workforce (SapienX AgentOS)
+// can run with their own OpenAI key, and an AI workforce (the dashboard, ported from SapienX AgentOS)
 // that runs those apps for you — on request, on a schedule, or chained in a
 // mission. The page uses the dashboard's own design tokens
 // (src/styles/agentos.css), so the site and the product look like one thing.
@@ -133,7 +133,7 @@ const FAQ = [
     a: "When you run an app, the key stays in your browser and is sent only with your run; it is never written into a prompt. If you let your AI agents use it while you are away, it is stored encrypted and used only for your agents. You can remove it any time in Settings.",
   },
   {
-    q: "What is SapienX AgentOS?",
+    q: "What is the AI workforce?",
     a: "The dashboard you get when you sign in: an operating system for a team of AI workers. You create agents, give them apps and instructions, and watch their work in Mission Control.",
   },
   {
@@ -232,16 +232,16 @@ const PLANS: Plan[] = [
   },
 ];
 
-const SapienXLandingPage: React.FC = () => {
+const LandingPage: React.FC = () => {
   const { total, categories } = useCatalog();
 
   return (
     <div className="agentos-root relative overflow-hidden pt-16">
       <Helmet>
-        <title>SapienX AgentOS: {String(total)} AI apps and the AI workforce that runs them | VideoRemix.vip</title>
+        <title>VideoRemix.vip: {String(total)} AI apps and the AI workforce that runs them</title>
         <meta
           name="description"
-          content={`Run ${total} open-source AI apps with your own OpenAI key, or let SapienX AgentOS agents run them for you: on request, on a schedule, or chained in missions.`}
+          content={`Run ${total} open-source AI apps with your own OpenAI key, or let your VideoRemix.vip AI agents run them for you: on request, on a schedule, or chained in missions.`}
         />
       </Helmet>
 
@@ -319,7 +319,7 @@ const SapienXLandingPage: React.FC = () => {
           id="workforce-h"
           eyebrow="The workforce"
           title="Run it like a company"
-          lead="SapienX AgentOS turns the apps into a team. Agents get the apps they need, take instructions, hand work to each other, and ask you before anything sensitive."
+          lead="VideoRemix.vip turns the apps into a team. Agents get the apps they need, take instructions, hand work to each other, and ask you before anything sensitive."
         />
         <Workers workers={WORKERS} />
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -384,4 +384,4 @@ const SapienXLandingPage: React.FC = () => {
   );
 };
 
-export default SapienXLandingPage;
+export default LandingPage;

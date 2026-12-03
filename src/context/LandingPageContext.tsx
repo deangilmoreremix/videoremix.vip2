@@ -1,3 +1,4 @@
+import { useLocation } from "react-router-dom";
 import React, {
   createContext,
   useContext,
@@ -58,6 +59,8 @@ const LandingPageProvider: React.FC<LandingPageProviderProps> = ({
   });
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const { pathname } = useLocation();
+  const onLanding = pathname === "/";
 
   const fetchContent = async () => {
     try {
@@ -87,7 +90,7 @@ const LandingPageProvider: React.FC<LandingPageProviderProps> = ({
     // The "/" page renders from static content, so its Supabase fetch is kept
     // off the critical path: it waits for an idle moment. Every other route
     // (pricing, FAQ, ...) still fetches immediately.
-    if (typeof window !== "undefined" && window.location.pathname === "/") {
+    if (onLanding) {
       const idle = (window as Window & {
         requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
         cancelIdleCallback?: (id: number) => void;
@@ -104,8 +107,10 @@ const LandingPageProvider: React.FC<LandingPageProviderProps> = ({
       };
     }
     void fetchContent();
+    // Re-runs when the visitor leaves "/": the pricing page then gets its data
+    // at once instead of waiting out the landing page's delay.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [onLanding]);
 
   const value = {
     ...content,

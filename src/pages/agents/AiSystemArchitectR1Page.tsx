@@ -76,7 +76,7 @@ const AiSystemArchitectR1Page: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>AI System Architect Agent — SapienX AgentOS</title>
+        <title>AI System Architect Agent — VideoRemix.vip</title>
         <meta name="description" content="Architecture reviews using DeepSeek R1 reasoning plus Claude." />
       </Helmet>
 

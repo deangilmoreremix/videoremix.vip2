@@ -104,7 +104,7 @@ const AiDataVisualisationAgentPage: React.FC = () => {
     return (
       <>
         <Helmet>
-          <title>Visualisation Results - AiDataVisualisationAgent</title>
+          <title>Visualisation Results - AiDataVisualisationAgent - VideoRemix.vip</title>
         </Helmet>
         <main className="pt-24 pb-20">
           <div className="container mx-auto px-4 max-w-3xl">

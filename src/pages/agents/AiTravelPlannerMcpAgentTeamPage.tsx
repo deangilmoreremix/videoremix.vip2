@@ -82,7 +82,7 @@ const AiTravelPlannerMcpAgentTeamPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>AI Travel Planner MCP Agent — SapienX AgentOS</title>
+        <title>AI Travel Planner MCP Agent — VideoRemix.vip</title>
         <meta name="description" content="Itineraries built on live Airbnb and Google Maps data." />
       </Helmet>
       <main className="pt-24 pb-20">

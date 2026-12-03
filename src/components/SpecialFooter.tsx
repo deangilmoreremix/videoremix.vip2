@@ -66,7 +66,7 @@ const SpecialFooter: React.FC = () => {
               <span className="text-xl font-bold">VideoRemix.vip</span>
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed">
-              SapienX AgentOS: open-source AI apps you run with your own OpenAI key, and an AI
+              VideoRemix.vip: open-source AI apps you run with your own OpenAI key, and an AI
               workforce that runs them for you.
             </p>
             <a

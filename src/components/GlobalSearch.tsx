@@ -21,8 +21,8 @@ interface SearchResult {
   isExternal?: boolean;
 }
 
-const GlobalSearch: React.FC = () => {
-  const [isOpen, setIsOpen] = useState(false);
+const GlobalSearch: React.FC<{ openOnMount?: boolean }> = ({ openOnMount = false }) => {
+  const [isOpen, setIsOpen] = useState(openOnMount);
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchResult[]>([]);
   const [selectedIndex, setSelectedIndex] = useState(0);

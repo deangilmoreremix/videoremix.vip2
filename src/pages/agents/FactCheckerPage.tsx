@@ -93,7 +93,7 @@ const FactCheckerPage: React.FC = () => {
     return (
       <>
         <Helmet>
-          <title>Results - Fact Checker</title>
+          <title>Results - Fact Checker - VideoRemix.vip</title>
         </Helmet>
         <main className="pt-24 pb-20">
           <div className="container mx-auto px-4 max-w-3xl">

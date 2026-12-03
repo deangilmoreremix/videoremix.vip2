@@ -17,12 +17,12 @@ const UserButton: React.FC<{ appearance?: unknown }> = ({ appearance }) => (
   </Suspense>
 );
 
-const SearchPlaceholder: React.FC<{ onWake?: () => void }> = ({ onWake }) => (
+const SearchPlaceholder: React.FC<{ onWake?: () => void; onActivate?: () => void }> = ({ onWake, onActivate }) => (
   <button
     type="button"
     onPointerEnter={onWake}
     onFocus={onWake}
-    onClick={onWake}
+    onClick={onActivate ?? onWake}
     className="hidden md:flex items-center gap-2 bg-gray-800/50 hover:bg-gray-800 text-gray-300 px-4 py-2 rounded-lg border border-gray-700 transition-colors"
   >
     <span className="text-sm">Search...</span>
@@ -33,6 +33,20 @@ const SearchPlaceholder: React.FC<{ onWake?: () => void }> = ({ onWake }) => (
  *  visitor reaches for it, so it never competes with first paint. */
 const DeferredSearch: React.FC = () => {
   const [ready, setReady] = useState(false);
+  // True when the visitor asked for search (click or Cmd/Ctrl+K) before it
+  // loaded: the dialog then opens as soon as it mounts. Hover/focus only load.
+  const [openIntent, setOpenIntent] = useState(false);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setOpenIntent(true);
+        setReady(true);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
   useEffect(() => {
     const w = window as Window & {
       requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
@@ -50,10 +64,14 @@ const DeferredSearch: React.FC = () => {
       if (idleId) w.cancelIdleCallback?.(idleId);
     };
   }, []);
-  if (!ready) return <SearchPlaceholder onWake={() => setReady(true)} />;
+  const activate = () => {
+    setOpenIntent(true);
+    setReady(true);
+  };
+  if (!ready) return <SearchPlaceholder onWake={() => setReady(true)} onActivate={activate} />;
   return (
     <Suspense fallback={<SearchPlaceholder />}>
-      <GlobalSearch />
+      <GlobalSearch openOnMount={openIntent} />
     </Suspense>
   );
 };
@@ -106,7 +124,7 @@ const SpecialHeader: React.FC<SpecialHeaderProps> = ({ topOffset = 0 }) => {
                 VideoRemix.vip
               </span>
               <div className="text-xs text-primary-300">
-                SAPIENX AGENTOS
+                117 AI APPS · AI WORKFORCE
               </div>
             </div>
           </Link>
@@ -135,13 +153,13 @@ const SpecialHeader: React.FC<SpecialHeaderProps> = ({ topOffset = 0 }) => {
           >
             Dashboard
           </Link>
-          {/* The AgentOS workforce section is otherwise unreachable: nothing
+          {/* The AI workforce section is otherwise unreachable: nothing
               in the product pointed at it. */}
           <Link
             to="/dashboard/mission-control"
             className="text-white/80 hover:text-white px-3 py-2 text-sm font-medium"
           >
-            AgentOS
+            AI Workforce
           </Link>
           <Link
             to="/faq"
@@ -226,7 +244,7 @@ const SpecialHeader: React.FC<SpecialHeaderProps> = ({ topOffset = 0 }) => {
                 className="block text-white hover:bg-gray-800 px-3 py-2 rounded-md"
                 onClick={() => setMobileMenuOpen(false)}
               >
-                AgentOS
+                AI Workforce
               </Link>
 
               <Link

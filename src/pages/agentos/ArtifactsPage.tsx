@@ -116,7 +116,7 @@ const ArtifactsPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>Artifacts — SapienX AgentOS</title>
+        <title>Artifacts — VideoRemix.vip</title>
       </Helmet>
 
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">

@@ -31,13 +31,13 @@ if (root) {
         }}
       >
         <HelmetProvider>
-          <LandingPageProvider>
-            <BrowserRouter
-              future={{
-                v7_startTransition: true,
-                v7_relativeSplatPath: true,
-              }}
-            >
+          <BrowserRouter
+            future={{
+              v7_startTransition: true,
+              v7_relativeSplatPath: true,
+            }}
+          >
+            <LandingPageProvider>
               <AuthBoundary fallback={<LoadingScreen />}>
                 <ModalsProvider>
                   <Suspense fallback={<LoadingScreen />}>
@@ -45,8 +45,8 @@ if (root) {
                   </Suspense>
                 </ModalsProvider>
               </AuthBoundary>
-            </BrowserRouter>
-          </LandingPageProvider>
+            </LandingPageProvider>
+          </BrowserRouter>
         </HelmetProvider>
       </GlobalErrorBoundary>
     </React.StrictMode>

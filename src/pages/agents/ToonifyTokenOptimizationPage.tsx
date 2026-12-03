@@ -214,7 +214,7 @@ const ToonifyTokenOptimizationPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>Toonify Token Optimization — SapienX AgentOS</title>
+        <title>Toonify Token Optimization — VideoRemix.vip</title>
         <meta name="description" content="Reduce LLM API costs by 30-60% using TOON format." />
       </Helmet>
 

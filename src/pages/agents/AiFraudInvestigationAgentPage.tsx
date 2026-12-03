@@ -150,7 +150,7 @@ const AiFraudInvestigationAgentPage: React.FC = () => {
     return (
       <>
         <Helmet>
-          <title>AI Fraud Investigation Agent — SapienX AgentOS</title>
+          <title>AI Fraud Investigation Agent — VideoRemix.vip</title>
         </Helmet>
         <main className="pt-24 pb-20">
           <div className="container mx-auto px-4 max-w-4xl">
@@ -198,7 +198,7 @@ const AiFraudInvestigationAgentPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>AI Fraud Investigation Agent — SapienX AgentOS</title>
+        <title>AI Fraud Investigation Agent — VideoRemix.vip</title>
         <meta name="description" content="Cross-references public records to flag facilities that don't add up." />
       </Helmet>
       <main className="pt-24 pb-20">

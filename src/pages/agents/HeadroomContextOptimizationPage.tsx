@@ -82,7 +82,7 @@ const HeadroomContextOptimizationPage: React.FC = () => {
     return (
       <>
         <Helmet>
-          <title>Results - Headroom Context Optimization</title>
+          <title>Results - Headroom Context Optimization - VideoRemix.vip</title>
         </Helmet>
         <main className="pt-24 pb-20">
           <div className="container mx-auto px-4 max-w-3xl">

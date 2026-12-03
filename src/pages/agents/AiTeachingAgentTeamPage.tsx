@@ -68,7 +68,7 @@ const AiTeachingAgentTeamPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>AI Teaching Agent Team — SapienX AgentOS</title>
+        <title>AI Teaching Agent Team — VideoRemix.vip</title>
         <meta name="description" content="A faculty of agents that builds your complete learning path." />
       </Helmet>
       <main className="pt-24 pb-20">

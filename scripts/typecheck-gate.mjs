@@ -12,12 +12,26 @@ const run = spawnSync("npx", ["tsc", "--noEmit", "-p", "tsconfig.app.json", "--p
   encoding: "utf8",
   maxBuffer: 256 * 1024 * 1024,
 });
+const fail = (msg) => {
+  console.error(`Type-check gate could not run: ${msg}`);
+  process.exit(2);
+};
+if (run.error) fail(run.error.message);
+if (run.signal) fail(`tsc was stopped by ${run.signal}`);
 const out = `${run.stdout || ""}${run.stderr || ""}`;
 const counts = {};
 for (const line of out.split("\n")) {
   const m = line.match(/^(.+?)\(\d+,\d+\): error TS\d+/);
-  if (m) counts[m[1]] = (counts[m[1]] || 0) + 1;
+  if (m) {
+    counts[m[1]] = (counts[m[1]] || 0) + 1;
+  } else if (/\berror TS\d+/.test(line)) {
+    // A diagnostic with no file (bad tsconfig, no inputs ...) cannot be compared
+    // with the baseline, so it must never read as "no errors".
+    fail(line.trim());
+  }
 }
+// tsc exits 0 (clean) or 2 (type errors found). Anything else is a crash.
+if (run.status !== 0 && run.status !== 2) fail(`tsc exited with status ${run.status}`);
 const total = Object.values(counts).reduce((a, b) => a + b, 0);
 
 if (process.argv.includes("--update") || !existsSync(BASELINE)) {

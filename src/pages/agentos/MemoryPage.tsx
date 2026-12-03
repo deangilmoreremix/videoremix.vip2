@@ -269,7 +269,7 @@ const MemoryPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>Memory — SapienX AgentOS</title>
+        <title>Memory — VideoRemix.vip</title>
       </Helmet>
 
       <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-8">

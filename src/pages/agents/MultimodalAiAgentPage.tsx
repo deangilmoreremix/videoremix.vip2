@@ -81,7 +81,7 @@ const MultimodalAiAgentPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>Gemini Multimodal Agent — SapienX AgentOS</title>
+        <title>Gemini Multimodal Agent — VideoRemix.vip</title>
         <meta name="description" content="Video analysis plus web search in one agent." />
       </Helmet>
       <main className="pt-24 pb-20">

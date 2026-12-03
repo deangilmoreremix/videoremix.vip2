@@ -48,9 +48,9 @@ function debugDynamicImport<T>(
 }
 
 // Lazy loaded components for better performance
-// The SapienX AgentOS landing page. The earlier marketing-personalization page
+// The VideoRemix.vip landing page. The earlier marketing-personalization page
 // (components/premium/LandingPage) is no longer routed.
-const LandingPage = lazy(debugDynamicImport(() => import("./pages/SapienXLandingPage"), "LandingPage"));
+const LandingPage = lazy(debugDynamicImport(() => import("./pages/LandingPage"), "LandingPage"));
 const AppPage = lazy(() => import("./pages/AppPage"));
 
 // Generic pages
@@ -673,8 +673,8 @@ function App() {
     return (
      <>
       <Helmet>
-        <title>VideoRemix.vip | SapienX AgentOS: AI apps and an AI workforce</title>
-        <meta name="description" content="Run open-source AI apps with your own OpenAI key, or let SapienX AgentOS agents run them for you: on request, on a schedule, or chained in missions." />
+        <title>VideoRemix.vip: AI apps and an AI workforce</title>
+        <meta name="description" content="Run open-source AI apps with your own OpenAI key, or let your VideoRemix.vip AI agents run them for you: on request, on a schedule, or chained in missions." />
       </Helmet>
       <div className="flex flex-col min-h-screen bg-gray-900 text-white">
 

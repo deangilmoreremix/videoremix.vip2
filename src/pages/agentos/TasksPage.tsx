@@ -80,7 +80,7 @@ const TasksPage: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>Tasks — SapienX AgentOS</title>
+        <title>Tasks — VideoRemix.vip</title>
       </Helmet>
       <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
         <PageHeader

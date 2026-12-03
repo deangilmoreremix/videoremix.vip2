@@ -61,7 +61,7 @@ const ChatWithResearchPapersPage: React.FC = () => {
     return (
       <>
         <Helmet>
-          <title>Chat with Research Papers (ArXiv) (GPT &amp; Llama3) — SapienX AgentOS</title>
+          <title>Chat with Research Papers (ArXiv) (GPT &amp; Llama3) — VideoRemix.vip</title>
         </Helmet>
         <main className="pt-24 pb-20">
           <div className="container mx-auto px-4 max-w-3xl">
@@ -97,7 +97,7 @@ const ChatWithResearchPapersPage: React.FC = () => {
     return (
       <>
         <Helmet>
-          <title>Chat with Research Papers (ArXiv) (GPT &amp; Llama3) — SapienX AgentOS</title>
+          <title>Chat with Research Papers (ArXiv) (GPT &amp; Llama3) — VideoRemix.vip</title>
         </Helmet>
         <main className="pt-24 pb-20">
           <div className="container mx-auto px-4 max-w-3xl">
