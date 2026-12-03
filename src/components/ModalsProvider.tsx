@@ -1,5 +1,4 @@
 import { useState, createContext, useContext, ReactNode, FC } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 
 // Types
 type ModalType = 'featuredAnnouncement' | 'newFeature' | 'pricing';
@@ -68,10 +67,7 @@ export const ModalsProvider: React.FC<{ children: ReactNode }> = ({
     >
       {children}
 
-      {/* Modal overlays */}
-      <AnimatePresence>
-        {/* Other modals will go here */}
-      </AnimatePresence>
+      {/* Modal overlays: render <ModalOverlay> here when a modal is open */}
     </ModalsContext.Provider>
   );
 };
@@ -82,11 +78,8 @@ const ModalOverlay: React.FC<{
   onClose: () => void;
 }> = ({ children, onClose }) => {
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4"
+    <div
+      className="shell-fade fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4"
       onClick={(e) => {
         // Only close if clicking the backdrop, not the modal itself
         if (e.target === e.currentTarget) {
@@ -94,14 +87,7 @@ const ModalOverlay: React.FC<{
         }
       }}
     >
-      <motion.div
-        initial={{ scale: 0.9, y: 20, opacity: 0 }}
-        animate={{ scale: 1, y: 0, opacity: 1 }}
-        exit={{ scale: 0.9, y: 20, opacity: 0 }}
-        transition={{ type: "spring", damping: 25, stiffness: 300 }}
-      >
-        {children}
-      </motion.div>
-    </motion.div>
+      <div className="shell-pop">{children}</div>
+    </div>
   );
 };

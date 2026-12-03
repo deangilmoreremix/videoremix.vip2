@@ -35,19 +35,20 @@ export default defineConfig(({ mode }) => {
     },
     build: {
       target: 'esnext',
-      // No manual chunking - let Vite handle everything automatically
-      // This prevents module loading order issues
+      // Chunking is deliberately minimal (see manualChunks below): only React,
+      // framer-motion and lucide are pinned. Splitting React-dependent libraries
+      // into many chunks caused module load-order problems before.
       rollupOptions: {
         output: {
-          // Only split very large libraries that are lazy-loaded
+          // React gets its own chunk. Without it Rollup parks React inside whichever
+          // library chunk imports it first (it was inside "framer-motion"), so the
+          // entry preloaded the whole animation library just to get React.
+          // framer-motion then loads only where something uses it.
           manualChunks: (id) => {
-            // Keep React and all core libraries in main bundle
-            // Only split huge libraries that aren't needed immediately
-            if (id.includes('node_modules')) {
-              // These are lazy-loaded via React.lazy(), so they can be separate
-              if (id.includes('framer-motion')) return 'framer-motion';
-              if (id.includes('lucide-react')) return 'lucide';
-            }
+            if (!id.includes('node_modules')) return;
+            if (/node_modules\/(react|react-dom|scheduler)\//.test(id)) return 'react-vendor';
+            if (id.includes('framer-motion') || id.includes('/motion-dom/') || id.includes('/motion-utils/')) return 'framer-motion';
+            if (id.includes('lucide-react')) return 'lucide';
           }
         }
       },

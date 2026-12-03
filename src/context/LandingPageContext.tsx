@@ -1,3 +1,4 @@
+import { useLocation } from "react-router-dom";
 import React, {
   createContext,
   useContext,
@@ -58,6 +59,8 @@ const LandingPageProvider: React.FC<LandingPageProviderProps> = ({
   });
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const { pathname } = useLocation();
+  const onLanding = pathname === "/";
 
   const fetchContent = async () => {
     try {
@@ -84,8 +87,29 @@ const LandingPageProvider: React.FC<LandingPageProviderProps> = ({
   };
 
   useEffect(() => {
-    fetchContent();
-  }, []);
+    // The "/" page renders from static content, so its Supabase fetch is kept
+    // off the critical path: it waits for an idle moment. Every other route
+    // (pricing, FAQ, ...) still fetches immediately.
+    if (onLanding) {
+      const idle = (window as Window & {
+        requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+        cancelIdleCallback?: (id: number) => void;
+      });
+      // "Idle" fires right after load, so wait a few seconds first.
+      let idleId = 0;
+      const t = window.setTimeout(() => {
+        if (idle.requestIdleCallback) idleId = idle.requestIdleCallback(() => void fetchContent(), { timeout: 4000 });
+        else void fetchContent();
+      }, 5000);
+      return () => {
+        window.clearTimeout(t);
+        if (idleId) idle.cancelIdleCallback?.(idleId);
+      };
+    }
+    void fetchContent();
+    // Re-runs when the visitor leaves "/": the pricing page then gets its data
+    // at once instead of waiting out the landing page's delay.
+  }, [onLanding]);
 
   const value = {
     ...content,

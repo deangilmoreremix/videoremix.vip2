@@ -1,6 +1,7 @@
 import { renderHook, waitFor, act } from '@testing-library/react';
 import { vi, describe, it, expect, beforeEach } from 'vitest';
-import { AuthProvider, useAuth } from '../src/context/AuthContext';
+import { useAuth } from '../src/context/AuthContext';
+import { AuthProvider } from '../src/context/AuthProvider';
 import React from 'react';
 
 // AuthContext is now a Clerk-backed adapter over the legacy Supabase-shaped

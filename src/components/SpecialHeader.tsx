@@ -1,13 +1,80 @@
-import React, { useState, useEffect } from "react";
+import React, { lazy, Suspense, useState, useEffect } from "react";
 import {
   Video,
   ArrowRight,
 } from "lucide-react";
-import { UserButton } from "@clerk/react";
-import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import GlobalSearch from "./GlobalSearch";
+// GlobalSearch pulls in the whole app catalog (useApps -> appsData, Supabase).
+// It loads after first paint; the placeholder keeps the header from shifting.
+const GlobalSearch = lazy(() => import("./GlobalSearch"));
+
+// Only signed-in visitors see the avatar menu, so Clerk's UI loads on demand.
+const HeaderUserButtonLazy = lazy(() => import("./HeaderUserButton"));
+const UserButton: React.FC<{ appearance?: unknown }> = ({ appearance }) => (
+  <Suspense fallback={<span aria-hidden="true" className="inline-block h-8 w-8 rounded-full bg-white/10" />}>
+    <HeaderUserButtonLazy appearance={appearance} />
+  </Suspense>
+);
+
+const SearchPlaceholder: React.FC<{ onWake?: () => void; onActivate?: () => void }> = ({ onWake, onActivate }) => (
+  <button
+    type="button"
+    onPointerEnter={onWake}
+    onFocus={onWake}
+    onClick={onActivate ?? onWake}
+    className="hidden md:flex items-center gap-2 bg-gray-800/50 hover:bg-gray-800 text-gray-300 px-4 py-2 rounded-lg border border-gray-700 transition-colors"
+  >
+    <span className="text-sm">Search...</span>
+  </button>
+);
+
+/** Loads the search (and its catalog data) only once the page is idle or the
+ *  visitor reaches for it, so it never competes with first paint. */
+const DeferredSearch: React.FC = () => {
+  const [ready, setReady] = useState(false);
+  // True when the visitor asked for search (click or Cmd/Ctrl+K) before it
+  // loaded: the dialog then opens as soon as it mounts. Hover/focus only load.
+  const [openIntent, setOpenIntent] = useState(false);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setOpenIntent(true);
+        setReady(true);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+  useEffect(() => {
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    // "Idle" fires almost immediately after load, which would still pull the
+    // catalog chunk during the first seconds. Wait first, then use idle time.
+    let idleId = 0;
+    const t = window.setTimeout(() => {
+      if (w.requestIdleCallback) idleId = w.requestIdleCallback(() => setReady(true), { timeout: 4000 });
+      else setReady(true);
+    }, 5000);
+    return () => {
+      window.clearTimeout(t);
+      if (idleId) w.cancelIdleCallback?.(idleId);
+    };
+  }, []);
+  const activate = () => {
+    setOpenIntent(true);
+    setReady(true);
+  };
+  if (!ready) return <SearchPlaceholder onWake={() => setReady(true)} onActivate={activate} />;
+  return (
+    <Suspense fallback={<SearchPlaceholder />}>
+      <GlobalSearch openOnMount={openIntent} />
+    </Suspense>
+  );
+};
 
 const clerkAppearance = {
   variables: { colorPrimary: "#6366f1", borderRadius: "0.5rem" },
@@ -38,31 +105,18 @@ const SpecialHeader: React.FC<SpecialHeaderProps> = ({ topOffset = 0 }) => {
 
 
   return (
-    <motion.header
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ type: "spring", stiffness: 100, damping: 15 }}
-      className={`fixed left-0 right-0 z-40 py-3 ${isScrolled ? "bg-black/90 backdrop-blur-md" : "bg-transparent"}`}
+    <header
+      className={`shell-slide-down fixed left-0 right-0 z-40 py-3 ${isScrolled ? "bg-black/90 backdrop-blur-md" : "bg-transparent"}`}
       style={{ top: `${topOffset}px` }}
     >
       <div className="container mx-auto px-4 md:px-8 flex items-center justify-between">
         {/* Logo */}
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5 }}
-        >
+        <div className="shell-fade-left">
           <Link to="/" className="flex items-center space-x-2 group">
             <div className="relative">
-              <motion.div
-                animate={{ rotate: [0, 10, 0] }}
-                transition={{
-                  repeat: Infinity,
-                  duration: 5,
-                  ease: "easeInOut",
-                }}
-                className="absolute inset-0 bg-primary-400 rounded-full blur-lg opacity-30 group-hover:opacity-60 transition-opacity"
-              ></motion.div>
+              <div
+                className="shell-sway absolute inset-0 bg-primary-400 rounded-full blur-lg opacity-30 group-hover:opacity-60 transition-opacity"
+              ></div>
               <Video className="h-8 w-8 text-white relative z-10" />
             </div>
             <div>
@@ -74,16 +128,11 @@ const SpecialHeader: React.FC<SpecialHeaderProps> = ({ topOffset = 0 }) => {
               </div>
             </div>
           </Link>
-        </motion.div>
+        </div>
 
         {/* Navigation Actions */}
-        <motion.div
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5 }}
-          className="hidden md:flex items-center space-x-3"
-        >
-          <GlobalSearch />
+        <div className="shell-fade-right hidden md:flex items-center space-x-3">
+          <DeferredSearch />
 
           <Link
             to="/apps"
@@ -121,10 +170,7 @@ const SpecialHeader: React.FC<SpecialHeaderProps> = ({ topOffset = 0 }) => {
 
           {user ? (
             <div className="ml-3 flex items-center">
-              <UserButton
-                appearance={clerkAppearance}
-                afterSignOutUrl="/"
-              />
+              <UserButton appearance={clerkAppearance} />
             </div>
           ) : (
             <div className="ml-3 flex items-center space-x-2">
@@ -134,20 +180,17 @@ const SpecialHeader: React.FC<SpecialHeaderProps> = ({ topOffset = 0 }) => {
               >
                 Sign In
               </Link>
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
+              <div className="transition-transform hover:scale-105 active:scale-95">
                 <Link
                   to="/signup"
                   className="bg-gradient-to-r from-primary-600 to-primary-500 hover:from-primary-500 hover:to-primary-400 px-4 py-2 rounded-full text-sm font-medium text-white inline-block"
                 >
                   Sign Up
                 </Link>
-              </motion.div>
+              </div>
             </div>
           )}
-        </motion.div>
+        </div>
 
         {/* Mobile Menu Button */}
         <div className="md:hidden">
@@ -174,15 +217,9 @@ const SpecialHeader: React.FC<SpecialHeaderProps> = ({ topOffset = 0 }) => {
       </div>
 
       {/* Mobile Menu */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="md:hidden bg-black overflow-hidden"
-          >
+      {mobileMenuOpen && (
+        <div className="shell-menu-open md:hidden bg-black">
+          <div className="overflow-hidden">
             <div className="container mx-auto px-4 py-2 space-y-1">
               {/* Mobile Tools Dropdown */}
               <div>
@@ -225,10 +262,7 @@ const SpecialHeader: React.FC<SpecialHeaderProps> = ({ topOffset = 0 }) => {
 
               {user ? (
                 <div className="border-t border-gray-700 pt-2 mt-2 flex items-center gap-3">
-                  <UserButton
-                    appearance={clerkAppearance}
-                    afterSignOutUrl="/"
-                  />
+                  <UserButton appearance={clerkAppearance} />
                 </div>
               ) : (
                 <div className="border-t border-gray-700 pt-2 mt-2 space-y-2">
@@ -249,10 +283,10 @@ const SpecialHeader: React.FC<SpecialHeaderProps> = ({ topOffset = 0 }) => {
                 </div>
               )}
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.header>
+          </div>
+        </div>
+      )}
+    </header>
   );
 };
 

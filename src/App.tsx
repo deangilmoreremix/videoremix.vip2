@@ -4,13 +4,17 @@ import { Helmet } from "react-helmet-async";
 import SparkleBackground from "./components/SparkleBackground";
 import SpecialHeader from "./components/SpecialHeader";
 import ScrollProgressBar from "./components/ScrollProgressBar";
-import CustomCursor from "./components/CustomCursor";
-import LiveActivityIndicator from "./components/LiveActivityIndicator";
-import AudioPlayer from "./components/AudioPlayer";
+// Decorative widgets are lazy and never mounted on "/" (see isLandingPage below).
+const CustomCursor = lazy(() => import("./components/CustomCursor"));
+const LiveActivityIndicator = lazy(() => import("./components/LiveActivityIndicator"));
+const AudioPlayer = lazy(() => import("./components/AudioPlayer"));
 import ErrorBoundary from "./components/ErrorBoundary";
 import ProtectedRoute from "./components/ProtectedRoute";
 import MobileBottomNav from "./components/MobileBottomNav";
-import { AdminProvider } from "./context/AdminContext";
+// AdminProvider uses Clerk hooks; it only wraps the /admin routes, so it loads with them.
+const AdminProvider = lazy(() =>
+  import("./context/AdminContext").then((m) => ({ default: m.AdminProvider })),
+);
 import { useAuth } from "./context/AuthContext";
 import { Toaster } from "./components/ui/toast";
 import { NetworkStatusIndicator } from "./components/AsyncStates";
@@ -179,6 +183,7 @@ const DataAnalystPage = lazy(() => import("./pages/agents/DataAnalystPage"));
 const AgentAppPage = lazy(() => import("./pages/agents/AppPage"));
 const AutonomousRagPage = lazy(() => import("./pages/agents/AutonomousRagPage"));
 const PersonalizerPage = lazy(() => import("./pages/PersonalizerPage"));
+const GlobalPersonalizerButton = lazy(() => import("./components/personalizer/GlobalPersonalizerButton"));
 const BlogToPodcastAgentPage = lazy(() => import("./pages/agents/BlogToPodcastAgentPage"));
 const BrowserMcpAgentPage = lazy(() => import("./pages/agents/BrowserMcpAgentPage"));
 const ChatWithGithubPage = lazy(() => import("./pages/agents/ChatWithGithubPage"));
@@ -623,9 +628,14 @@ function App() {
   useEffect(() => {
     Analytics.setUserId(user?.id || null);
   }, [user]);
-  // Update document title with page section
+  // Update document title with page section. Throttled to one read per frame so
+  // scrolling never forces layout on every event; skipped on "/" where the
+  // landing page sets its own title.
   useEffect(() => {
+    if (location.pathname === "/") return;
+    let frame = 0;
     const updateTitle = () => {
+      frame = 0;
       const sections = document.querySelectorAll("section[id]");
       let currentSection = "home";
 
@@ -644,10 +654,16 @@ function App() {
 
       document.title = `VideoRemix.vip | ${currentSection.charAt(0).toUpperCase() + currentSection.slice(1)}`;
     };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateTitle);
+    };
 
-    window.addEventListener("scroll", updateTitle);
-    return () => window.removeEventListener("scroll", updateTitle);
-  }, []);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [location.pathname]);
 
 // Handle errors from error boundaries
    const handleError = () => {
@@ -657,8 +673,8 @@ function App() {
     return (
      <>
       <Helmet>
-        <title>VideoRemix.vip - AI-Powered Marketing Personalization Platform</title>
-        <meta name="description" content="Create personalized marketing content that converts with AI-powered tools. Transform your campaigns with VideoRemix.vip's marketing personalization platform." />
+        <title>VideoRemix.vip: AI apps and an AI workforce</title>
+        <meta name="description" content="Run open-source AI apps with your own OpenAI key, or let your VideoRemix.vip AI agents run them for you: on request, on a schedule, or chained in missions." />
       </Helmet>
       <div className="flex flex-col min-h-screen bg-gray-900 text-white">
 
@@ -666,11 +682,17 @@ function App() {
 
         {!isAdminPage && !isBirthdaySpecialPage && !isDashboardPage && <ScrollProgressBar topOffset={0} />}
 
-        {!isMobile && !isTablet && !isAdminPage && !isBirthdaySpecialPage && !isDashboardPage && <CustomCursor />}
+        {!isLandingPage && !isMobile && !isTablet && !isAdminPage && !isBirthdaySpecialPage && !isDashboardPage && (
+          <Suspense fallback={null}><CustomCursor /></Suspense>
+        )}
 
-        {!isAdminPage && !isBirthdaySpecialPage && !isDashboardPage && <AudioPlayer />}
+        {!isLandingPage && !isAdminPage && !isBirthdaySpecialPage && !isDashboardPage && (
+          <Suspense fallback={null}><AudioPlayer /></Suspense>
+        )}
 
-        {!isAdminPage && !isBirthdaySpecialPage && !isDashboardPage && <LiveActivityIndicator />}
+        {!isLandingPage && !isAdminPage && !isBirthdaySpecialPage && !isDashboardPage && (
+          <Suspense fallback={null}><LiveActivityIndicator /></Suspense>
+        )}
 
         {/* Global Personalizer Button - only for authenticated users, not on landing/auth pages */}
         {!isAdminPage && showGlobalPersonalizer && (
@@ -1172,21 +1194,21 @@ function App() {
           <Route
             path="/admin"
             element={
-              <AdminProvider>
-                <Suspense fallback={<SectionLoader />}>
+              <Suspense fallback={<SectionLoader />}>
+                <AdminProvider>
                   <AdminDashboard />
-                </Suspense>
-              </AdminProvider>
+                </AdminProvider>
+              </Suspense>
             }
           />
           <Route
             path="/admin/login"
             element={
-              <AdminProvider>
-                <Suspense fallback={<SectionLoader />}>
+              <Suspense fallback={<SectionLoader />}>
+                <AdminProvider>
                   <AdminLogin />
-                </Suspense>
-              </AdminProvider>
+                </AdminProvider>
+              </Suspense>
             }
           />
         </Routes>

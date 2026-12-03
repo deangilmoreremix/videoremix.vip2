@@ -1,125 +1,73 @@
-# DESIGN.md — VideoRemix.vip
+# DESIGN.md — VideoRemix.vip / SapienX AgentOS
 
-## Colors
+The site and the product share one design system: the AgentOS tokens in
+`src/styles/agentos.css`, scoped to `.agentos-root` (and `html[data-agentos-theme]`
+inside the dashboard). Pages outside `.agentos-root` still use the older Tailwind
+palette in `tailwind.config.js` (`primary` indigo, `secondary` pink). New pages
+should use the AgentOS tokens.
 
-**Brand Colors (OKLCH):**
-- Primary: `#4f46e5` (Indigo-600, OKLCH: 0.46 0.15 280) - Marketing primary
-- Secondary: `#ec4899` (Pink-500, OKLCH: 0.62 0.21 350) - Accent for highlights
-- Accent: `#8b5cf6` (Violet-400) - AI/technical elements
-- Success: `#10b981` (Emerald-500) - Results/metrics
+## Colour (dark is the default)
 
-**Neutrals (tinted toward indigo):**
-- Gray-50: `#f8f7ff` (tinted with 0.01 chroma indigo)
-- Gray-100: `#f1f0ff`
-- Gray-200: `#e4e1ff`
-- Gray-800: `#1e1b4a` (dark neutral tinted)
-- Gray-900: `#0f0d2b`
-- Black: `#050510` (never pure #000)
+HSL triplets, used as `hsl(var(--token))`:
 
-**Strategy:** Committed — indigo/violet carries 40% of surfaces, with pink as action color for marketing emphasis.
+| Token | Value | Use |
+|---|---|---|
+| `--background` | `222 36% 6%` | page |
+| `--card` | `222 28% 10%` | cards, panels |
+| `--muted` / `--muted-foreground` | `222 20% 15%` / `218 13% 66%` | quiet surfaces, secondary text |
+| `--border` | `220 18% 19%` | hairlines |
+| `--primary` / `--agentos-brand-primary` | `345 100% 49%` | brand crimson: CTAs, highlights, focus ring |
+| `--accent-foreground` | `345 100% 68%` | lighter brand tint for text on dark |
+| `--agentos-operational-accent` | `264 70% 64%` | purple: operational / secondary accent |
+| `--status-success / warning / danger` | `153 71% 49%` / `38 92% 60%` / `0 73% 57%` | status only |
 
-## Typography
+Tailwind exposes these as `agentos-brand`, `agentos-brand-soft`, `agentos-bg`,
+`agentos-card`, `agentos-border`, and so on. There is no gold in the system; the
+only gold is the birthday page's own palette (`src/styles/birthday-special.css`).
+A light theme override exists at `html[data-agentos-theme="light"]`.
 
-**Font Family:** Inter (already loaded)
+## Type
 
-**Scale (modular, 1.25 ratio):**
-- Hero: `clamp(2.5rem, 5vw, 4.5rem)` — 40-72px
-- H1: `clamp(2rem, 4vw, 3rem)` — 32-48px
-- H2: `clamp(1.5rem, 3vw, 2.25rem)` — 24-36px
-- H3: `clamp(1.25rem, 2.5vw, 1.875rem)` — 20-30px
-- Body: `1rem` (16px) with `line-height: 1.6`
-- Small: `0.875rem` (14px)
+System stacks, no webfont requests:
+display `Futura, Avenir Next, Inter`; body `Avenir Next, Helvetica Neue, Inter`;
+mono `SF Mono, Menlo`. Headlines are `font-display`, semibold or bold, tight
+leading (about 1.05 for hero). Eyebrow labels are small, uppercase, widely
+tracked, in the brand tint.
 
-**Weights:** Light (300), Regular (400), Medium (500), Semibold (600), Bold (700)
+## Surfaces
 
-**Line length:** Body text capped at 65ch.
-
-## Spacing
-
-**Scale (not uniform):**
-- xs: `0.5rem` (8px)
-- sm: `1rem` (16px)
-- md: `1.5rem` (24px)
-- lg: `2rem` (32px)
-- xl: `3rem` (48px)
-- 2xl: `4rem` (64px)
-- 3xl: `6rem` (96px)
-
-**Rhythm:** Vary by section — tight groupings (sm) for related elements, generous (xl) between sections.
-
-## Elevation
-
-**Glass morphism (premium features):**
-```css
-backdrop-filter: blur(10px);
-background: rgba(255, 255, 255, 0.1);
-border: 1px solid rgba(255, 255, 255, 0.2);
-```
-
-**Shadows:**
-- sm: `0 2px 8px rgba(0,0,0,0.1)`
-- md: `0 10px 40px rgba(0,0,0,0.15)`
-- lg: `0 20px 60px rgba(0,0,0,0.2)`
-
-## Components
-
-**Buttons:**
-- Primary: `bg-primary-600 text-white hover:bg-primary-700`
-- Secondary: `bg-secondary-600 text-white`
-- Outline: `border-primary-600 text-primary-600`
-
-**Cards:**
-- Background: `bg-gray-900/50 backdrop-blur`
-- Hover: `transform: translateY(-5px)` with shadow increase
-- 3D effect for premium features
-
-**Inputs:**
-- Background: `bg-gray-800 border-gray-700`
-- Focus: `ring-2 ring-primary-500`
+- `.agentos-panel`: gradient panel with a hairline border and `--shadow-panel`.
+  Screenshots and mock UIs sit in panels.
+- `.agentos-card`: flat card for lists and grids.
+- `--shadow-glow`: used on the hero image and primary buttons.
+- `.mission-canvas-backdrop` + `.mission-canvas-pattern`: the dotted grid behind pages.
 
 ## Motion
 
-**Principles:**
-- Entrance animations: Staggered reveals on page load
-- Hover states: Subtle transforms (0.3s ease)
-- Loading: Shimmer effects, not spinners where possible
-- Accessibility: Respect `prefers-reduced-motion`
+CSS keyframes on `transform` and `opacity` only. No animation library on the
+landing route or in the app shell (header, bottom nav, menus, modals use
+`.shell-*` classes in `src/index.css`).
 
-**Key animations:**
-- `float`: 6s ease-in-out infinite (floating elements)
-- `shimmer`: 20s linear infinite (background effects)
-- `gradient-shift`: 10s ease infinite (gradient transitions)
+- Landing page motion lives in `src/styles/landing.css` (`lp-*` classes): scroll
+  reveal, hero halo, particles, floating hero image, orbiting border ring,
+  marquees, deploy/key/workspace mock loops, worker bob, shine on CTAs.
+- Every loop and transition is switched off under `prefers-reduced-motion`.
+- `framer-motion` is still used inside lazy-loaded pages. Do not import it from
+  anything the landing page or the shell loads eagerly.
 
 ## Layout
 
-**Grid:** Asymmetric when possible, not centered stacks
-**Container:** `max-w-7xl mx-auto` with responsive padding
-**Breakpoints:** sm: 640px, md: 768px, lg: 1024px, xl: 1280px
+Content width `max-w-6xl`, `px-4 sm:px-6`. Sections breathe with `py-16`.
+Headlines left-aligned except the final CTA and pricing. Mobile first: no
+horizontal scroll at 390 px (checked by `tests/agentos/e2e-landing.spec.ts`).
 
-## Marketing-Specific Elements
+## Performance rules for the landing route
 
-**Hero Section:**
-- Headline focused on marketing outcomes (engagement, conversions, ROI)
-- Subheadline emphasizing AI-powered personalization
-- Dual CTAs: Primary (Get Started) and Secondary (Watch Demo)
-- Trust signals: customer logos, ratings, user count
-
-**Problem/Solution:**
-- Highlight generic vs. personalized marketing contrast
-- Use before/after visualizations
-- Emphasize scale and automation benefits
-
-**Features:**
-- Icon grid with marketing-specific capabilities
-- Focus on personalization, automation, analytics
-- Show integration capabilities
-
-**Social Proof:**
-- Customer testimonials with marketing metrics
-- Case study results (engagement lift, ROI, conversions)
-- Trust badges and partner logos
-
-**CTA Sections:**
-- Multiple strategic CTAs throughout
-- Emphasize "no credit card required"
-- Include guarantee messaging
+1. Do not import the app catalog (`config/appRegistry`, `data/appsData`). Use
+   `src/data/landingStats.ts`, regenerated with
+   `node scripts/agentos/generate-landing-stats.mjs`.
+2. Do not import Clerk, the Supabase client or `useApps` into eagerly loaded
+   code. `useAuth` comes from `context/AuthContext` (light); the Clerk-backed
+   provider is loaded by `providers/AuthBoundary`.
+3. Decorative widgets (cursor, audio, live activity) are lazy and not mounted on `/`.
+4. Hero image is the only `fetchpriority="high"` image; everything else is lazy.

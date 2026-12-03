@@ -31,6 +31,8 @@ export default defineConfig({
       // NOTE: tests/credit-e2e.test.ts was converted to a vitest spec and is
       // intentionally NOT excluded — it runs in the normal suite.
       '**/tests/purchase-flow/**',
+      // Playwright landing smoke test: run with playwright.agentos.config.ts.
+      '**/tests/agentos/e2e-landing.spec.ts',
     ],
   },
 })
