@@ -109,7 +109,6 @@ const LandingPageProvider: React.FC<LandingPageProviderProps> = ({
     void fetchContent();
     // Re-runs when the visitor leaves "/": the pricing page then gets its data
     // at once instead of waiting out the landing page's delay.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [onLanding]);
 
   const value = {
