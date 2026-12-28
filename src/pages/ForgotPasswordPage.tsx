@@ -108,7 +108,7 @@ const ForgotPasswordPage: React.FC = () => {
                     VideoRemix.vip
                   </span>
                   <div className="text-xs text-primary-300">
-                    Marketing Personalization Platform
+                    AI apps and agents
                   </div>
                 </div>
               </Link>

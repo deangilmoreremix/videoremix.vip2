@@ -95,7 +95,7 @@ const EmailConfirmPage: React.FC = () => {
                     VideoRemix.vip
                   </span>
                   <div className="text-xs text-primary-300">
-                    Marketing Personalization Platform
+                    AI apps and agents
                   </div>
                 </div>
               </a>
@@ -206,7 +206,7 @@ const EmailConfirmPage: React.FC = () => {
                 <ul className="space-y-3 text-gray-300 text-sm">
                   <li className="flex items-start">
                     <span className="text-primary-400 mr-2">✓</span>
-                    <span>Access 37+ marketing personalization tools</span>
+                    <span>Access 117 AI apps</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary-400 mr-2">✓</span>

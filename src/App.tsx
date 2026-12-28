@@ -657,8 +657,8 @@ function App() {
     return (
      <>
       <Helmet>
-        <title>VideoRemix.vip - AI-Powered Marketing Personalization Platform</title>
-        <meta name="description" content="Create personalized marketing content that converts with AI-powered tools. Transform your campaigns with VideoRemix.vip's marketing personalization platform." />
+        <title>VideoRemix.vip: 117 AI apps and the AI workforce that runs them</title>
+        <meta name="description" content="Run 117 AI apps with your own OpenAI key, or let AI agents run them for you." />
       </Helmet>
       <div className="flex flex-col min-h-screen bg-gray-900 text-white">
 
@@ -758,6 +758,9 @@ function App() {
               <ErrorBoundary onError={handleError}>
                 <SparkleBackground>
                   <Suspense fallback={<SectionLoader />}>
+                    <Helmet>
+                      <title>All AI apps | VideoRemix.vip</title>
+                    </Helmet>
                     <ApplicationsPage />
                     <SpecialFooter />
                   </Suspense>

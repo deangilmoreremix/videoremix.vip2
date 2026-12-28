@@ -83,7 +83,7 @@ const faqData = [
   {
     question: "What is VideoRemix.vip?",
     answer:
-      "VideoRemix.vip is an AI-powered marketing personalization platform designed to help marketers and businesses create personalized marketing content that drives results. Our platform combines artificial intelligence with intuitive design to eliminate the technical barriers of traditional marketing content creation, enabling you to create personalized content, images, and campaigns in minutes instead of hours.",
+      "VideoRemix.vip gives you 117 AI apps in one dashboard, plus an AI workforce that can run them for you. You run the apps with your own OpenAI API key, or hire AI agents that use them on request, on a schedule, or chained together in missions.",
     category: "getting-started",
   },
   {
@@ -488,7 +488,7 @@ const faqData = [
   {
     question: "What makes VideoRemix.vip different from other marketing tools?",
     answer:
-      "VideoRemix.vip is a comprehensive marketing personalization platform with 37+ AI-powered tools, not just a single-purpose marketing tool. While most platforms focus on one aspect (like email or video), we provide integrated tools for videos, landing pages, CRM, branding, and more—all with built-in audience segmentation and personalization. Our AI automatically adapts your marketing content for different audience segments and buyer journey stages, helping you achieve 3x higher engagement and conversion rates compared to generic marketing approaches.",
+      "VideoRemix.vip is a set of AI apps and agents, not just a single-purpose marketing tool. While most platforms focus on one aspect (like email or video), we provide integrated tools for videos, landing pages, CRM, branding, and more—all with built-in audience segmentation and personalization. Our AI automatically adapts your marketing content for different audience segments and buyer journey stages, helping you achieve 3x higher engagement and conversion rates compared to generic marketing approaches.",
     category: "getting-started",
   },
   {
@@ -635,7 +635,7 @@ const FAQPage: React.FC = () => {
         <title>Frequently Asked Questions | VideoRemix.vip</title>
         <meta
           name="description"
-          content="Find answers to your questions about VideoRemix.vip's AI-powered marketing personalization platform. Learn about our 37+ tools, audience segmentation, pricing, and how to scale your business with personalized marketing."
+          content="Find answers to your questions about VideoRemix.vip: the AI apps, the AI workforce, your own API key, and pricing."
         />
       </Helmet>
 
@@ -660,9 +660,8 @@ const FAQPage: React.FC = () => {
                 </MagicSparkles>
 
 <p className="text-xl text-white mb-8">
-                   Find answers to common questions about our marketing
-                   personalization platform, tools, pricing, and how to scale
-                   your business.
+                   Find answers to common questions about the AI apps, the AI
+                   workforce, pricing, and your account.
                  </p>
               </motion.div>
 
