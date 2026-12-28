@@ -203,3 +203,10 @@ describe("edge functions", () => {
     expect(() => execFileSync(process.execPath, ["-e", script], { cwd: ROOT, stdio: "pipe" })).not.toThrow();
   }, 30_000);
 });
+
+describe("account and checkout functions", () => {
+  it.each(["change-user-password", "create-checkout-session"])("%s checks who is calling", (name) => {
+    const source = readFileSync(join(ROOT, `supabase/functions/${name}/index.ts`), "utf8");
+    expect(source).toMatch(/auth\.getUser\(token\)/);
+  });
+});
