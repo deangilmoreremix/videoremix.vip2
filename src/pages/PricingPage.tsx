@@ -10,7 +10,7 @@ const PricingPage: React.FC = () => {
     <main className="w-full">
       <SEO 
         title="Pricing"
-        description="Choose the perfect plan for your marketing personalization needs with VideoRemix.vip. From basic to enterprise, we have the right pricing for you."
+        description="Choose the perfect VideoRemix.vip plan for you. From basic to enterprise, we have the right pricing for you."
         keywords={["pricing", "AI video", "video marketing", "subscription plans"]}
         url="https://videoremix.vip/pricing"
       />
@@ -18,7 +18,7 @@ const PricingPage: React.FC = () => {
         <title>Pricing | VideoRemix.vip</title>
         <meta
           name="description"
-          content="Choose the perfect plan for your marketing personalization needs with VideoRemix.vip. From basic to enterprise, we have the right pricing for you."
+          content="Choose the perfect VideoRemix.vip plan for you. From basic to enterprise, we have the right pricing for you."
         />
       </Helmet>
 

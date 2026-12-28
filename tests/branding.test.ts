@@ -58,4 +58,12 @@ describe("branding", () => {
     }
     expect(missing).toEqual([]);
   });
+
+  it("no longer calls itself a marketing personalization platform in titles or taglines", () => {
+    const pages = [...files, join(SRC, "../index.html")];
+    const hits = pages.filter((file) => /marketing personalization platform/i.test(
+      (readFileSync(file, "utf8").match(/<title>[\s\S]*?<\/title>|<meta name="description"[^>]*>|>\s*Marketing Personalization Platform\s*</gi) ?? []).join("\n"),
+    ));
+    expect(hits).toEqual([]);
+  });
 });
