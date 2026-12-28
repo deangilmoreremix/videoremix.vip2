@@ -210,3 +210,13 @@ describe("account and checkout functions", () => {
     expect(source).toMatch(/auth\.getUser\(token\)/);
   });
 });
+
+describe("purchase import", () => {
+  it("requires a super admin before reading the upload", () => {
+    const source = readFileSync(join(ROOT, "supabase/functions/import-personalizer-purchases/index.ts"), "utf8");
+    const check = source.indexOf('rpc("is_super_admin")');
+    expect(check).toBeGreaterThan(0);
+    expect(check).toBeLessThan(source.indexOf("await req.json()"));
+    expect(source).toMatch(/isSuperAdmin !== true[\s\S]*?status: 403/);
+  });
+});

@@ -41,9 +41,24 @@ Deno.serve(async (req: Request) => {
     );
 
     const authHeader = req.headers.get("Authorization");
-    if (!authHeader) {
+    if (!authHeader?.startsWith("Bearer ")) {
       return new Response(JSON.stringify({ error: "Unauthorized" }), {
         status: 401,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    // Only a super admin may import. The database verifies the caller's token
+    // (Clerk or Supabase) and matches its subject against user_roles.
+    const caller = createClient(
+      Deno.env.get("SUPABASE_URL") ?? "",
+      Deno.env.get("SUPABASE_ANON_KEY") ?? "",
+      { global: { headers: { Authorization: authHeader } } },
+    );
+    const { data: isSuperAdmin, error: adminError } = await caller.rpc("is_super_admin");
+    if (adminError || isSuperAdmin !== true) {
+      return new Response(JSON.stringify({ error: "Admin access required" }), {
+        status: 403,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
