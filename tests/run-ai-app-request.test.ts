@@ -1,5 +1,6 @@
 // The live runner's Responses requests are valid, and every slug the
 // browser sends has a config (or is a known gap, listed below).
+import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -154,15 +155,6 @@ describe("run-ai-app configs cover the browser's slugs", () => {
   });
 });
 
-// Broken before this change (extensionless imports, missing files). finance-agent
-// imports performance-clients.ts, so it cannot deploy until they are fixed.
-const KNOWN_BROKEN_FILES = new Set([
-  "_shared/cache.ts",
-  "_shared/embedding-batcher.ts",
-  "_shared/performance-clients.ts",
-  "_shared/performance-index.ts",
-]);
-
 describe("edge function imports", () => {
   it("every relative import in supabase/functions resolves", () => {
     const base = join(ROOT, "supabase/functions");
@@ -177,12 +169,54 @@ describe("edge function imports", () => {
     walk(base);
     const broken: string[] = [];
     for (const file of files) {
-      if (KNOWN_BROKEN_FILES.has(file.slice(base.length + 1))) continue;
       const source = readFileSync(file, "utf8");
       for (const match of source.matchAll(/(?:from|import)\s*\(?\s*["'](\.{1,2}\/[^"']+)["']/g)) {
         if (!existsSync(resolve(dirname(file), match[1]))) broken.push(`${file.slice(base.length + 1)} -> ${match[1]}`);
       }
     }
     expect(broken).toEqual([]);
+  });
+});
+
+describe("shared edge function modules", () => {
+  it("parse, with no duplicate declarations", () => {
+    // esbuild runs in a plain Node process: it cannot run inside jsdom.
+    const script = `
+      const fs = require("fs"), esbuild = require("esbuild");
+      const dir = "supabase/functions/_shared";
+      for (const name of fs.readdirSync(dir)) {
+        if (name.endsWith(".ts")) esbuild.transformSync(fs.readFileSync(dir + "/" + name, "utf8"), { loader: "ts", sourcefile: name });
+      }`;
+    expect(() => execFileSync(process.execPath, ["-e", script], { cwd: ROOT, stdio: "pipe" })).not.toThrow();
+  });
+});
+
+describe("edge functions", () => {
+  it("every function entry point parses", () => {
+    const script = `
+      const fs = require("fs"), esbuild = require("esbuild");
+      const base = "supabase/functions";
+      for (const dir of fs.readdirSync(base)) {
+        const file = base + "/" + dir + "/index.ts";
+        if (!dir.startsWith("_") && fs.existsSync(file)) esbuild.transformSync(fs.readFileSync(file, "utf8"), { loader: "ts", sourcefile: file });
+      }`;
+    expect(() => execFileSync(process.execPath, ["-e", script], { cwd: ROOT, stdio: "pipe" })).not.toThrow();
+  }, 30_000);
+});
+
+describe("account and checkout functions", () => {
+  it.each(["change-user-password", "create-checkout-session"])("%s checks who is calling", (name) => {
+    const source = readFileSync(join(ROOT, `supabase/functions/${name}/index.ts`), "utf8");
+    expect(source).toMatch(/auth\.getUser\(token\)/);
+  });
+});
+
+describe("purchase import", () => {
+  it("requires a super admin before reading the upload", () => {
+    const source = readFileSync(join(ROOT, "supabase/functions/import-personalizer-purchases/index.ts"), "utf8");
+    const check = source.indexOf('rpc("is_super_admin")');
+    expect(check).toBeGreaterThan(0);
+    expect(check).toBeLessThan(source.indexOf("await req.json()"));
+    expect(source).toMatch(/isSuperAdmin !== true[\s\S]*?status: 403/);
   });
 });

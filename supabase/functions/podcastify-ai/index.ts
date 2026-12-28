@@ -213,30 +213,6 @@ async function runPodcastify(input: PodcastifyInput, apiKey: string): Promise<Po
   }
 }
 
-
-  // Verify authentication and get user's API key
-  const { user_id } = await verifyUser(req);
-  if (!user_id) {
-    return jsonResponse({ error: 'Unauthorized' }, 401);
-  }
-
-  // Get user's OpenAI API key
-  const userApiKey = await getUserApiKey(user_id, 'openai');
-  if (!userApiKey) {
-    return jsonResponse({ 
-      error: 'API_KEY_MISSING',
-      message: 'Please add your OpenAI API key in your profile.',
-      provider: 'openai'
-    }, 403);
-  }
-
-  // Parse body
-  let body;
-  try {
-    body = await req.json();
-  } catch (e) {
-    // body remains undefined for non-JSON requests
-  }
 Deno.serve(async (req: Request) => {
   // CORS preflight
   if (req.method === 'OPTIONS') {
@@ -259,7 +235,7 @@ Deno.serve(async (req: Request) => {
     try {
       new URL(input.blogUrl);
     } catch {
-      return new Response(JSON.stringify({ error: 'Please enter a valid URL' }), { status: 400, headers: { 'Content-Type': application/json', ...corsHeaders } });;
+      return new Response(JSON.stringify({ error: 'Please enter a valid URL' }), { status: 400, headers: { 'Content-Type': 'application/json', ...corsHeaders } });;
     }
 
     // Verify authentication and get user's API key
@@ -333,4 +309,4 @@ Deno.serve(async (req: Request) => {
         details: error instanceof Error ? error.message : 'Unknown error'
       }), { status: 500, headers: { 'Content-Type': 'application/json', ...corsHeaders } });;
   }
-}
+});

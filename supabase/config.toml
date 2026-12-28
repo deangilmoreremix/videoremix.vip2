@@ -75,3 +75,7 @@ verify_jwt = false
 # the request body), and also answers the agent executor, which calls it with
 # the service-role key; it is open to the gateway as it is live.
 verify_jwt = false
+
+# Checks for a super admin itself; the gateway cannot verify Clerk tokens.
+[functions.import-personalizer-purchases]
+verify_jwt = false
