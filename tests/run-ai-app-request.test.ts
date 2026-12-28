@@ -190,3 +190,16 @@ describe("shared edge function modules", () => {
     expect(() => execFileSync(process.execPath, ["-e", script], { cwd: ROOT, stdio: "pipe" })).not.toThrow();
   });
 });
+
+describe("edge functions", () => {
+  it("every function entry point parses", () => {
+    const script = `
+      const fs = require("fs"), esbuild = require("esbuild");
+      const base = "supabase/functions";
+      for (const dir of fs.readdirSync(base)) {
+        const file = base + "/" + dir + "/index.ts";
+        if (!dir.startsWith("_") && fs.existsSync(file)) esbuild.transformSync(fs.readFileSync(file, "utf8"), { loader: "ts", sourcefile: file });
+      }`;
+    expect(() => execFileSync(process.execPath, ["-e", script], { cwd: ROOT, stdio: "pipe" })).not.toThrow();
+  }, 30_000);
+});

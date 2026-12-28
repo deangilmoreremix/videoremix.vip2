@@ -3,47 +3,11 @@ import { corsHeaders, jsonResponse, errorResponse } from '../_shared/utils.ts';
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
-// Fetch user's API key from Supabase (user-provided keys)
-async function getUserApiKey(user_id, provider) {
-  const { data, error } = await supabase
-    .from('user_api_keys')
-    .select('encrypted_api_key')
-    .eq('user_id', user_id)
-    .eq('provider', provider)
-    .single();
-
-  if (error || !data) {
-    return null;
-  }
-  return data.encrypted_api_key;
-}
-
-// Verify JWT token to get user_id
-async function verifyUser(req) {
-  const authHeader = req.headers.get('Authorization');
-  if (!authHeader?.startsWith('Bearer ')) {
-    return null;
-  }
-  const token = authHeader.substring(7);
-  try {
-    const { data: { user } } = await supabase.auth.getUser(token);
-    if (!user) return null;
-    return { user_id: user.id };
-  } catch (e) {
-    console.error('JWT verification failed:', e);
-    return null;
-  }
-}
-
 import OpenAI from 'npm:openai@4.78.1';;
 
 const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
 const supabaseKey = Deno.env.get('SUPABASE_ANON_KEY')!;
 const supabase = createClient(supabaseUrl, supabaseKey);
-
-const openai = new OpenAI({
-  apiKey: userApiKey,
-});
 
 interface ScrapeInput {
   url: string;
@@ -140,7 +104,7 @@ function cleanHTML(html: string): string {
   return cleaned;
 }
 
-async function extractWithAI(content: string, prompt: string, mode: string): Promise<any> {
+async function extractWithAI(openai: OpenAI, content: string, prompt: string, mode: string): Promise<any> {
   const modeInstructions = {
     extract: `Extract structured data based on the user's request. Return a JSON object, array, or string as appropriate.`,
     summarize: 'Provide a concise summary of the content. Return a JSON with "summary" field containing 2-3 sentences.',
@@ -186,31 +150,38 @@ Based on the request and the webpage content, extract the requested information.
     };
   }
 }
+// Fetch user's API key from Supabase (user-provided keys)
+async function getUserApiKey(user_id, provider) {
+  const { data, error } = await supabase
+    .from('user_api_keys')
+    .select('encrypted_api_key')
+    .eq('user_id', user_id)
+    .eq('provider', provider)
+    .single();
 
-
-  // Verify authentication and get user's API key
-  const { user_id } = await verifyUser(req);
-  if (!user_id) {
-    return jsonResponse({ error: 'Unauthorized' }, 401);
+  if (error || !data) {
+    return null;
   }
+  return data.encrypted_api_key;
+}
 
-  // Get user's openai API key
-  const userApiKey = await getUserApiKey(user_id, 'openai');
-  if (!userApiKey) {
-    return jsonResponse({ 
-      error: 'API_KEY_MISSING',
-      message: 'Please add your openai API key in your profile.',
-      provider: 'openai'
-    }, 403);
+// Verify JWT token to get user_id
+async function verifyUser(req) {
+  const authHeader = req.headers.get('Authorization');
+  if (!authHeader?.startsWith('Bearer ')) {
+    return null;
   }
-
-  // Parse body
-  let body;
+  const token = authHeader.substring(7);
   try {
-    body = await req.json();
+    const { data: { user } } = await supabase.auth.getUser(token);
+    if (!user) return null;
+    return { user_id: user.id };
   } catch (e) {
-    // body remains undefined for non-JSON requests
+    console.error('JWT verification failed:', e);
+    return null;
   }
+}
+
 Deno.serve(async (req: Request) => {
   // CORS preflight
   if (req.method === 'OPTIONS') {
@@ -222,6 +193,21 @@ Deno.serve(async (req: Request) => {
   }
 
   try {
+    // Verify authentication and get user's API key
+    const session = await verifyUser(req);
+    if (!session) {
+      return jsonResponse({ error: 'Unauthorized' }, 401);
+    }
+
+    const userApiKey = await getUserApiKey(session.user_id, 'openai');
+    if (!userApiKey) {
+      return jsonResponse({
+        error: 'API_KEY_MISSING',
+        message: 'Please add your OpenAI API key in your profile.',
+        provider: 'openai'
+      }, 403);
+    }
+
     const input: ScrapeInput = await req.json();
 
     if (!input.url?.trim() || !input.prompt?.trim()) {
@@ -256,7 +242,7 @@ Deno.serve(async (req: Request) => {
     let keyPoints: string[] | undefined;
 
     try {
-      extractedData = await extractWithAI(content, input.prompt, input.mode);
+      extractedData = await extractWithAI(new OpenAI({ apiKey: userApiKey }), content, input.prompt, input.mode);
       
       // Post-process for specific modes
       if (input.mode === 'summarize' && typeof extractedData === 'object' && 'summary' in extractedData) {
@@ -308,4 +294,4 @@ Deno.serve(async (req: Request) => {
         details: error instanceof Error ? error.message : 'Unknown error'
       }), { status: 500, headers: { 'Content-Type': 'application/json', ...corsHeaders } });;
   }
-}
+});
